@@ -1239,3 +1239,24 @@
         /* Mobile nav: let the bar wrap to two rows so nothing is cut off. */
         .nav-strip { flex-wrap: wrap; min-width: 0; }
       }
+
+      /* ---------- Dev Record (from FIN-DSP) ---------- */
+      .article-card { padding: 12px 0; border-bottom: 1px solid var(--border-faint); }
+      .article-card:first-child { padding-top: 0; }
+      .article-card:last-child { border-bottom: none; }
+      .article-card .a-meta {
+        font-family: "Share Tech Mono", monospace; font-size: 12px; color: var(--muted);
+        text-transform: uppercase; letter-spacing: .5px;
+      }
+      .article-card h3 { font-size: 18px; margin: 3px 0 5px; line-height: 1.3; }
+      .article-card p { font-size: 14px; margin: 0 0 6px; }
+      .article-card .a-more { font-size: 13.5px; font-weight: 600; }
+      .art-note { font-size: 14px; color: var(--text-2); }
+      .staff-block { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; margin: 14px 0; padding: 10px 0; border-top: 1px solid var(--border-faint); border-bottom: 1px solid var(--border-faint); }
+      .staff-block img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+      .staff-block .staff-role { font-size: 13.5px; color: var(--text-2); }
+      .entry-footer .muse-banner { display: block; margin: 12px 0 0; line-height: 0; }
+      .entry-footer .muse-banner img { display: block; max-width: 100%; height: auto; }
+      .entry-footer a { color: var(--link); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+      .entry-footer a:hover { color: var(--link-hover); }
+      .entry-footer a.muse-banner { text-decoration: none; }
