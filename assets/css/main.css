@@ -253,6 +253,9 @@
     --title-grad:linear-gradient(to bottom,#00aeef,#1f2937); --nav-bg:#000000; --strip-bg:#000000;
     --mark-bg:#0d1b24; --mark-text:#5ed4ff; --hover-border:#5ed4ff;
   }
+  /* Cynamic: the title sits on the bright cyan header gradient, so it takes the dark mark-square colour. */
+  :root[data-theme="eos"] .site-head h1{color:var(--mark-bg); text-shadow:0 1px 2px rgba(255,255,255,.35)}
+
   /* ===== The 4 CTP-EOS themes generated from the official CTP EOS logo — deep navy #011631 / #021d38, steel blue #062f4f / #0b395d, silver #c0c8d0, white #ffffff, CTP EOS cyan #00AEEF ===== */
   /* CTP-EOS LIGHT — bg #eaf2f8, panels white, primary #062f4f with #00AEEF accents, text #011631 */
   :root[data-theme="eos-light"]{
