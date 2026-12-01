@@ -17,8 +17,7 @@
   var link=document.getElementById('ctpverse-sites-link');
   var img=document.getElementById('ctpverse-sites-img');
   if(!link||!img||sites.length<2) return;
-  var idx=0, timer=null, reduceMotion=false;
-  try{ reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  var idx=0, timer=null;
   function show(i){
     idx=i;
     link.href=sites[idx].href;
@@ -34,7 +33,6 @@
   function stop(){ if(timer){ clearInterval(timer); timer=null; } }
   function start(){
     stop();
-    if(reduceMotion) return;
     timer=setInterval(randomNext,5000);
   }
   document.addEventListener('visibilitychange',function(){ if(document.hidden){ stop(); } else { start(); } });
