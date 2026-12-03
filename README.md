@@ -62,3 +62,4 @@ MIT — Copyright (c) 2026 CTP Energy, LLC. See LICENSE.
 - CTPIDM: https://ctpidm.github.io/
 - CTPTGP: The Great Pyramid Project & Campus: https://ctp-tgp.github.io/
 - CTPENN: https://ctpenn.github.io/
+- Club CTP: https://club-ctp.github.io/
