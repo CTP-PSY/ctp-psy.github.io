@@ -1,4 +1,13 @@
-# CTP-PSY
+# ctp-psy.github.io
+CTP-PSY site
+
+The public website of CTP-PSY, the global psytrance community portal of the CTPVerse, psytrance only.
+
+Live site: https://ctp-psy.github.io/
+
+CTP-PSY is part of the CTPVerse, a network of sites built around Conscious Translational Physics (CTP). The site presents global psytrance news and events syndicated in one place, with Bandcamp players and radio.
+
+Part of the CTPVerse: https://ctpverse.github.io/
 
 The global psytrance community portal of the CTPVerse — psytrance only.
 
@@ -6,7 +15,6 @@ CTP Music covers many genres; CTP-PSY is just for the psytrance demographic:
 global psytrance news and events syndicated in one place, with Bandcamp
 players and radio.
 
-- Live site: https://ctp-psy.github.io/
 - Org: https://github.com/CTP-PSY
 - Built with [Hugo](https://gohugo.io/) (extended 0.152.2), deployed via
   GitHub Pages + GitHub Actions.
