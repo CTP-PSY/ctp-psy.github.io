@@ -1,0 +1,27 @@
+{{/* CTPCEA — CTP Conscious Energy Activator.
+     A narrow eye-slit strip between the masthead and the top nav, site-wide. Only the cropped
+     eye-slit images are served here — the full source images never go on the site.
+     The strip follows the site-mode width: it lives inside .site-shell, so it is
+     exactly as wide as the current width mode (Nuke 1180px / Full 100%).
+     Rotator set: 10 strips, the most visually similar tight close-ups from the
+     21-image pool (OIG3 + OIG4, same luminous blue being, same style). The
+     wider-framed OIG2 images, the green android OIG3__1.jpg, the baked-in-text
+     images, and OIG4.0Z4H9C52qrlgMJ54wW (no clearly visible third eye) stay in
+     the pool but are not in the rotator.
+     Crop band (all strips): just above the nose ridge to over the 3rd eye.
+     Eye line aligned at the same height in every strip (output y=169/231),
+     eyes centered horizontally, so the eyes do not jump on crossfade. */}}
+<section class="ctpcea" id="ctpcea" aria-label="CTP Conscious Energy Activator">
+  <div class="ctpcea-slide is-active"><picture><source media="(max-width: 700px)" srcset="{{ "assets/ctpcea/ctpcea-1-800.jpg" | relURL }}"><img src="{{ "assets/ctpcea/ctpcea-1.jpg" | relURL }}" alt="" aria-hidden="true" fetchpriority="high"></picture></div>
+  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="{{ "assets/ctpcea/ctpcea-2-800.jpg" | relURL }}"><img src="{{ "assets/ctpcea/ctpcea-2.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
+  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="{{ "assets/ctpcea/ctpcea-3-800.jpg" | relURL }}"><img src="{{ "assets/ctpcea/ctpcea-3.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
+  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="{{ "assets/ctpcea/ctpcea-4-800.jpg" | relURL }}"><img src="{{ "assets/ctpcea/ctpcea-4.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
+  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="{{ "assets/ctpcea/ctpcea-5-800.jpg" | relURL }}"><img src="{{ "assets/ctpcea/ctpcea-5.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
+  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="{{ "assets/ctpcea/ctpcea-6-800.jpg" | relURL }}"><img src="{{ "assets/ctpcea/ctpcea-6.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
+  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="{{ "assets/ctpcea/ctpcea-7-800.jpg" | relURL }}"><img src="{{ "assets/ctpcea/ctpcea-7.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
+  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="{{ "assets/ctpcea/ctpcea-8-800.jpg" | relURL }}"><img src="{{ "assets/ctpcea/ctpcea-8.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
+  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="{{ "assets/ctpcea/ctpcea-9-800.jpg" | relURL }}"><img src="{{ "assets/ctpcea/ctpcea-9.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
+  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="{{ "assets/ctpcea/ctpcea-10-800.jpg" | relURL }}"><img src="{{ "assets/ctpcea/ctpcea-10.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
+  <button type="button" class="ctpcea-arrow ctpcea-prev" id="ctpceaPrev" aria-label="Previous">&lt;</button>
+  <button type="button" class="ctpcea-arrow ctpcea-next" id="ctpceaNext" aria-label="Next">&gt;</button>
+</section>

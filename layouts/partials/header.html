@@ -11,6 +11,8 @@
         </div>
       </header>
 
+{{ partial "ctpcea.html" . }}
+
 <nav class="nav-strip" aria-label="Portal sections">
         <a href="/">Home</a>
         <a href="#news">News</a>
@@ -22,6 +24,7 @@
         <a href="https://club-ctp.github.io/" target="_blank" rel="noopener">Club CTP</a>
         <a href="#ecosystem">Ecosystem</a>
         <a href="https://muse.ai/join" target="_blank" rel="noopener">Support CTP dev</a>
+        <button type="button" class="ctpcea-toggle" id="ctpceaToggle" aria-pressed="true" title="Toggle the CTP Conscious Energy Activator strip">CTPCEA</button>
         <button class="btn width-btn" id="widthToggle" type="button" title="Toggle page width: classic Nuke or full spread">WIDTH: Nuke</button>
         <label class="theme-pick">Theme
           <select id="themeSelect" aria-label="Portal theme">
