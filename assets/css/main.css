@@ -1005,6 +1005,8 @@
         padding:8px 5px; display:inline-block; min-height:2.25rem; box-sizing:border-box; flex:none; white-space:nowrap;
       }
       .nav-strip a:hover{color:#ffffff; background:rgba(255,255,255,.14); text-decoration:none}
+      .nav-links { display: flex; flex-wrap: nowrap; align-items: center; }
+      .nav-controls { display: flex; align-items: center; gap: 10px; margin-left: auto; padding: 6px 10px 6px 0; flex-wrap: nowrap; flex: none; }
       .theme-pick{margin-left:0; display:flex; align-items:center; gap:6px; color:#ffffff; font-size:12px; padding:2px 0; flex:none; min-width:0}
       .theme-pick select{max-width:120px}
       .theme-pick select{
@@ -1012,8 +1014,10 @@
         font:inherit; font-size:12.5px; padding:4px 6px; max-width:120px;
       }
       /* Width toggle button — sits directly left of the theme picker,
-         same control as the CTPVerse Dashboard */
-      .width-btn{margin-left:auto; flex:none; padding:7px 10px}
+         same control as the CTPVerse Dashboard. The .nav-controls group
+         carries margin-left:auto now, so this button takes no auto margin
+         of its own — it stays grouped with the CTPCEA toggle. */
+      .width-btn{margin-left:0; flex:none; padding:7px 10px}
 
       /* Three-column layout */
       .layout{display:grid; grid-template-columns:196px minmax(0,1fr) 252px; gap:10px; margin-top:10px; align-items:start}
@@ -1359,6 +1363,8 @@
       @media (max-width: 720px) {
         /* Mobile nav: let the bar wrap to two rows so nothing is cut off. */
         .nav-strip { flex-wrap: wrap; min-width: 0; }
+        .nav-links { flex-wrap: wrap; }
+        .nav-controls { flex-wrap: wrap; min-width: 0; flex: 1 1 auto; margin-left: 0; padding: 8px 10px; gap: 8px; }
       }
 
       /* ---------- Dev Record (from FIN-DSP) ---------- */
