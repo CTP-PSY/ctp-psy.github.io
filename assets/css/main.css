@@ -1161,6 +1161,11 @@
       .mp-genre{font-size:12px; color:var(--text); line-height:1.3}
       /* laut.fm's widget collapses to 120px tall when its frame is wider than 399px, leaving a white gap in a taller frame — cap the frame at 399px so it stays in its 190px mode */
       .mp-widget{width:100%; max-width:399px; height:190px; margin:0 auto; border:0; display:block; background:var(--blue-wash)}
+      .mp-fallback{width:100%; max-width:399px; height:190px; margin:0 auto; background:var(--blue-wash); border:1px solid var(--border-soft); color:var(--text); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; text-align:center; padding:12px}
+      .mp-fallback[hidden]{display:none}
+      .mp-fallback-name{font-family:"Rajdhani", sans-serif; font-weight:700; font-size:19px; color:var(--text); line-height:1.2}
+      .mp-fallback-text{font-size:12.5px; color:var(--muted)}
+      .mp-fallback a{color:var(--link)}
       .mp-status{font-size:12px; color:var(--text); margin-top:8px}
       .mp-source{font-family:"Share Tech Mono",monospace; font-size:11.5px; color:var(--text); margin-top:2px}
       .mp-note{font-size:12.5px; color:var(--text); margin:8px 0 0}
