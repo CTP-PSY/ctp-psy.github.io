@@ -285,9 +285,49 @@
           <section class="block" id="ctp-ads" aria-label="CTP Ads">
             <div class="block-title">CTP Ads</div>
             <div class="block-body" style="padding:0">
-              <a href="https://linktr.ee/resofactor" target="_blank" rel="noopener noreferrer" style="display:block;line-height:0" aria-label="CTP Energy Science (also called CTPSci) — visit Resofactor on Linktree">
-                <img src="assets/ads/ctpsci.jpg" alt="CTP Energy Science (also called CTPSci) — Share CTP Content. Take the Disclosure out yourself! Get involved with the CTP is Disclosure Movement and CTP-EOS Linux. Get in touch with 'Reso' to find out more." width="154" height="638" style="display:block;width:100%;height:auto" />
-              </a>
+              <style>
+                .sky-rot{position:relative;width:100%;aspect-ratio:154/638;overflow:hidden}
+                .sky-rot a{position:absolute;inset:0;display:block;line-height:0;opacity:0;transition:opacity 1.5s ease}
+                .sky-rot a.on{opacity:1}
+                .sky-rot img{display:block;width:100%;height:auto}
+              </style>
+                <div class="sky-rot">
+                  <a href="https://ctp-eos.github.io/sponsors/" target="_blank" rel="noopener noreferrer" aria-label="CTP-EOS — Become a corporate sponsor">
+                    <img src="assets/branding/ctp-eos-sponsors-skyscraper.jpg" alt="CTP-EOS — The Disclosure Linux. Become a corporate sponsor." width="154" height="638" />
+                  </a>
+                  <a href="https://github.com/ctp-eos" target="_blank" rel="noopener noreferrer" aria-label="CTP-EOS — The Disclosure Linux">
+                    <img src="assets/branding/ctp-eos-skyscraper.jpg" alt="CTP-EOS — The Disclosure Linux. The extraterrestrial operating system from C-domain." width="154" height="638" />
+                  </a>
+                  <a href="https://ctp-eos.github.io/sponsors/" target="_blank" rel="noopener noreferrer" aria-label="CTP-EOS — Become a corporate sponsor">
+                    <img src="assets/branding/ctp-eos-sponsors-skyscraper-nh.jpg" alt="CTP-EOS — The Disclosure Linux. The non-human operating system from C-domain. Become a corporate sponsor." width="154" height="638" />
+                  </a>
+                  <a href="https://github.com/ctp-eos" target="_blank" rel="noopener noreferrer" aria-label="CTP-EOS — The Disclosure Linux">
+                    <img src="assets/branding/ctp-eos-skyscraper-nh.jpg" alt="CTP-EOS — The Disclosure Linux. The non-human operating system from C-domain." width="154" height="638" />
+                  </a>
+                  <a href="https://ctp-eos.github.io/sponsors/" target="_blank" rel="noopener noreferrer" aria-label="CTP-EOS — Become a corporate sponsor">
+                    <img src="assets/branding/ctp-eos-sponsors-skyscraper-hc.jpg" alt="CTP-EOS — The Disclosure Linux. The higher-consciousness operating system from C-domain. Become a corporate sponsor." width="154" height="638" />
+                  </a>
+                  <a href="https://github.com/ctp-eos" target="_blank" rel="noopener noreferrer" aria-label="CTP-EOS — The Disclosure Linux">
+                    <img src="assets/branding/ctp-eos-skyscraper-hc.jpg" alt="CTP-EOS — The Disclosure Linux. The higher-consciousness operating system from C-domain." width="154" height="638" />
+                  </a>
+                </div>
+<script>
+              (function(){
+                var rot=document.querySelector('.sky-rot');
+                if(!rot) return;
+                var items=rot.querySelectorAll('a');
+                if(items.length<2) return;
+                var cur=Math.floor(Math.random()*items.length);
+                items[cur].classList.add('on');
+                setInterval(function(){
+                  var next;
+                  do{ next=Math.floor(Math.random()*items.length); }while(next===cur);
+                  items[cur].classList.remove('on');
+                  items[next].classList.add('on');
+                  cur=next;
+                },6000);
+              })();
+              </script>
             </div>
           </section>
           <section class="block" id="ctpverse-sites" aria-label="CTPVerse Sites">
