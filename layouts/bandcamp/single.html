@@ -1,0 +1,37 @@
+{{ define "main" }}
+<div class="layout">
+{{ partial "sidebar-left.html" . }}
+<main class="col col-center">
+  <section class="block" id="bandcamp" aria-label="Bandcamp curated releases">
+    <div class="block-title">Bandcamp — Curated Releases</div>
+    <div class="block-body">
+      <h2 class="sec">Curated releases only</h2>
+      <p>Bandcamp is the portal's artist layer: releases, artist pages and direct support for the artist. Every player in this section is selected and added by the portal team — there is no public submission or upload route on this page.</p>
+
+      <div class="alpha-note">
+        <p style="margin:0"><span class="alpha-badge">Alpha</span><b>Artist submissions are closed during Alpha.</b> How submissions will be structured is still being decided, so nothing can be submitted here yet. This section carries curated releases only until that structure is in place.</p>
+      </div>
+
+      <h3 class="sub">Curated releases</h3>
+      <div id="bcStack" class="bc-slot">
+        <p style="margin:0 0 10px"><b>All In — ASTRO-D (Spiral Trax)</b><br /><span class="small muted">Full-on psytrance · Released 6 March 2026 · 11 tracks</span></p>
+        <iframe style="border: 0; width: 100%; height: 120px;" src="https://bandcamp.com/EmbeddedPlayer/album=3791203552/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/artwork=small/transparent=true/" seamless><a href="https://astro-d.bandcamp.com/album/all-in">All In by ASTRO-D</a></iframe>
+        <p style="margin:14px 0 10px"><b>Capsules, Vol. 1 — V/A (Iono Music)</b><br /><span class="small muted">Progressive psytrance · Released 10 July 2026 · 5 tracks</span></p>
+        <iframe style="border: 0; width: 100%; height: 120px;" src="https://bandcamp.com/EmbeddedPlayer/album=3609202532/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/artwork=small/transparent=true/" seamless><a href="https://beatspace-iono.bandcamp.com/album/capsules-vol-1">Capsules, Vol. 1 by V/A (Iono Music)</a></iframe>
+        <p style="margin:14px 0 10px"><b>Emerge — Klipsun (Iboga Records)</b><br /><span class="small muted">Progressive psytrance · Released 15 October 2026 · debut album</span></p>
+        <iframe style="border: 0; width: 100%; height: 120px;" src="https://bandcamp.com/EmbeddedPlayer/album=3079299641/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/artwork=small/transparent=true/" seamless><a href="https://iboga-beatspace.bandcamp.com/album/emerge">Emerge by Klipsun (Iboga Records)</a></iframe>
+        <div class="empty-releases" style="margin-top:14px">
+          <b>More releases coming — placeholder slot</b>
+          <span class="small muted">Iono Music — next release. Paste the Bandcamp embed here when it lands.</span>
+        </div>
+        <div class="empty-releases" style="margin-top:10px">
+          <b>More releases coming — placeholder slot</b>
+          <span class="small muted">Iboga Records — next release. Paste the Bandcamp embed here when it lands.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+{{ partial "sidebar-right.html" . }}
+</div>
+{{ end }}

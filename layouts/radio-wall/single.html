@@ -1,0 +1,16 @@
+{{ define "main" }}
+<div class="layout">
+{{ partial "sidebar-left.html" . }}
+<main class="col col-center">
+  <section class="block" id="radio-wall" aria-label="Radio wall">
+    <div class="block-title">Radio Wall</div>
+    <div class="block-body">
+      <h2 class="sec">Every channel on one wall</h2>
+      <p>Click a channel card and that channel's player comes up — stream, genre and now-playing, ready to listen. Psytrancelicious plays live now; the rest are on the wall and coming soon.</p>
+      <div class="wall" id="chanWall" style="margin-top:10px"><!-- channel cards built from the internal channel data --></div>
+    </div>
+  </section>
+</main>
+{{ partial "sidebar-right.html" . }}
+</div>
+{{ end }}
