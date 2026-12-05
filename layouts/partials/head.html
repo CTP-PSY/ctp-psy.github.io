@@ -6,5 +6,8 @@
 <link rel="icon" href="{{ "assets/branding/ctp-psy-org-avatar.jpg" | relURL }}" />
 <title>CTP-PSY</title>
 <meta name="description" content="CTP-PSY — the global psytrance community portal of the CTPVerse. Psytrance news, festivals, Bandcamp releases and radio — psytrance only." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
 {{ $css := resources.Get "css/main.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" />
