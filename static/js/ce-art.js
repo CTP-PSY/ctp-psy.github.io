@@ -72,10 +72,21 @@
   var artIdx=0, timer=null;
   /* Mobile delivery: non-active slides carry no src (data-src only) so the
      phone downloads just the visible artwork. Load a slide's file the moment
-     it is about to be shown. */
+     it is about to be shown. The <source> carries the -400 file in
+     data-srcset for the same reason; activate it BEFORE setting img.src so
+     the browser picks the mobile file on phones (max-width: 800px) instead
+     of starting the full-size download. */
   function loadArt(sl){
     var img=sl.querySelector('img');
-    if(!img || img.getAttribute('src')) return;
+    if(!img) return;
+    var pic=sl.querySelector('picture');
+    if(pic){
+      var srcEl=pic.querySelector('source');
+      if(srcEl && srcEl.dataset.srcset && !srcEl.getAttribute('srcset')){
+        srcEl.setAttribute('srcset',srcEl.dataset.srcset);
+      }
+    }
+    if(img.getAttribute('src')) return;
     if(img.dataset.src) img.src=img.dataset.src;
   }
   var reduceMotion=false;
