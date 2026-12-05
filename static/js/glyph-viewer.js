@@ -99,6 +99,20 @@
     return start;
   }
   var glyphIdx = 0, timer = null;
+  /* Mobile delivery: non-active slides carry no src (data-src only) so the
+     phone downloads just the visible glyph. Load a slide's files the moment
+     it is about to be shown; <picture> picks the -800 file on phones. */
+  function loadGlyph(sl){
+    var img = sl.querySelector('img');
+    if(!img || img.getAttribute('src')) return;
+    var pic = sl.querySelector('picture');
+    if(pic){
+      var srcEl = pic.querySelector('source');
+      if(srcEl && srcEl.dataset.srcset) srcEl.srcset = srcEl.dataset.srcset;
+    }
+    if(img.dataset.srcset) img.srcset = img.dataset.srcset;
+    if(img.dataset.src) img.src = img.dataset.src;
+  }
   function randomGlyph(){
     if (slides.length < 2) return glyphIdx;
     var n; do { n = Math.floor(Math.random() * slides.length); } while (n === glyphIdx);
@@ -108,6 +122,7 @@
   try { reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
   function showGlyph(idx, manual){
     glyphIdx = (idx + slides.length) % slides.length;
+    loadGlyph(slides[glyphIdx]);
     slides.forEach(function(sl, i){
       var on = i === glyphIdx;
       sl.classList.toggle('is-active', on);

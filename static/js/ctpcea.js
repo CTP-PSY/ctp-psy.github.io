@@ -9,12 +9,32 @@
   if(slides.length < 2) return;
   var idx = Math.floor(Math.random() * slides.length);
   var timer = null;
+  var queued = -1; /* next slide, preloaded during the 10s window */
   var reduceMotion = false;
   try{ reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  /* Mobile delivery: slides beyond the active one carry no src (data-src
+     only) so the phone downloads just the visible strip. A slide's files
+     are loaded before it is shown; the next slide is preloaded right after
+     each show, so the 10s crossfade never waits on the network. */
+  function loadCtpcea(sl){
+    var img = sl.querySelector('img');
+    if(!img || img.getAttribute('src')) return;
+    var pic = sl.querySelector('picture');
+    if(pic){
+      var srcEl = pic.querySelector('source');
+      if(srcEl && srcEl.dataset.srcset) srcEl.srcset = srcEl.dataset.srcset;
+    }
+    if(img.dataset.src) img.src = img.dataset.src;
+  }
+  function queueNext(){
+    queued = randomNext();
+    loadCtpcea(slides[queued]);
+  }
   function show(n){
     var prev = slides[idx];
     idx = (n + slides.length) % slides.length;
     var next = slides[idx];
+    loadCtpcea(next);
     if(prev !== next){
       prev.classList.remove('is-active');
       next.classList.add('is-active');
@@ -29,7 +49,8 @@
   function start(){
     stop();
     if(reduceMotion || section.classList.contains('is-off')) return;
-    timer = setInterval(function(){ show(randomNext()); }, 10000);
+    if(queued < 0) queueNext();
+    timer = setInterval(function(){ show(queued); queueNext(); }, 10000);
   }
   function isOff(){
     try{ return localStorage.getItem('ctpcea-off') === '1'; }catch(e){ return false; }
@@ -44,6 +65,7 @@
     if(off) stop(); else start();
   }
   /* Random start on every visit (never the same strip twice in a row). */
+  loadCtpcea(slides[idx]);
   slides.forEach(function(s,i){ s.classList.toggle('is-active', i===idx); });
   if(isOff()){ applyOff(true); } else { start(); }
   if(toggle){
@@ -53,7 +75,7 @@
   }
   var prevBtn = document.getElementById('ctpceaPrev');
   var nextBtn = document.getElementById('ctpceaNext');
-  function manual(n){ show(n); start(); }
+  function manual(n){ show(n); queueNext(); start(); }
   if(prevBtn){ prevBtn.addEventListener('click', function(){ manual(idx-1); }); }
   if(nextBtn){ nextBtn.addEventListener('click', function(){ manual(idx+1); }); }
   document.addEventListener('visibilitychange', function(){

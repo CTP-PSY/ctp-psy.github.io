@@ -70,10 +70,19 @@
     return n;
   }
   var artIdx=0, timer=null;
+  /* Mobile delivery: non-active slides carry no src (data-src only) so the
+     phone downloads just the visible artwork. Load a slide's file the moment
+     it is about to be shown. */
+  function loadArt(sl){
+    var img=sl.querySelector('img');
+    if(!img || img.getAttribute('src')) return;
+    if(img.dataset.src) img.src=img.dataset.src;
+  }
   var reduceMotion=false;
   try{ reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
   function showArt(idx,manual){
     artIdx=(idx+slides.length)%slides.length;
+    loadArt(slides[artIdx]);
     slides.forEach(function(s,i){
       var on=i===artIdx;
       s.classList.toggle('is-active',on);
