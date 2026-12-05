@@ -294,22 +294,22 @@
               </style>
                 <div class="sky-rot">
                   <a href="https://ctp-eos.github.io/sponsors/" target="_blank" rel="noopener noreferrer" aria-label="CTP-EOS — Become a corporate sponsor">
-                    <img src="assets/branding/ctp-eos-sponsors-skyscraper.jpg" alt="CTP-EOS — The Disclosure Linux. Become a corporate sponsor." width="154" height="638" />
+                    <picture><source media="(max-width: 800px)" data-srcset="assets/branding/ctp-eos-sponsors-skyscraper-154.jpg" /><img data-src="assets/branding/ctp-eos-sponsors-skyscraper.jpg" alt="CTP-EOS — The Disclosure Linux. Become a corporate sponsor." width="154" height="638"  /></picture>
                   </a>
                   <a href="https://github.com/ctp-eos" target="_blank" rel="noopener noreferrer" aria-label="CTP-EOS — The Disclosure Linux">
-                    <img data-src="assets/branding/ctp-eos-skyscraper.jpg" alt="CTP-EOS — The Disclosure Linux. The extraterrestrial operating system from C-domain." width="154" height="638" />
+                    <picture><source media="(max-width: 800px)" data-srcset="assets/branding/ctp-eos-skyscraper-154.jpg" /><img data-src="assets/branding/ctp-eos-skyscraper.jpg" alt="CTP-EOS — The Disclosure Linux. The extraterrestrial operating system from C-domain." width="154" height="638"  /></picture>
                   </a>
                   <a href="https://ctp-eos.github.io/sponsors/" target="_blank" rel="noopener noreferrer" aria-label="CTP-EOS — Become a corporate sponsor">
-                    <img data-src="assets/branding/ctp-eos-sponsors-skyscraper-nh.jpg" alt="CTP-EOS — The Disclosure Linux. The non-human operating system from C-domain. Become a corporate sponsor." width="154" height="638" />
+                    <picture><source media="(max-width: 800px)" data-srcset="assets/branding/ctp-eos-sponsors-skyscraper-nh-154.jpg" /><img data-src="assets/branding/ctp-eos-sponsors-skyscraper-nh.jpg" alt="CTP-EOS — The Disclosure Linux. The non-human operating system from C-domain. Become a corporate sponsor." width="154" height="638"  /></picture>
                   </a>
                   <a href="https://github.com/ctp-eos" target="_blank" rel="noopener noreferrer" aria-label="CTP-EOS — The Disclosure Linux">
-                    <img data-src="assets/branding/ctp-eos-skyscraper-nh.jpg" alt="CTP-EOS — The Disclosure Linux. The non-human operating system from C-domain." width="154" height="638" />
+                    <picture><source media="(max-width: 800px)" data-srcset="assets/branding/ctp-eos-skyscraper-nh-154.jpg" /><img data-src="assets/branding/ctp-eos-skyscraper-nh.jpg" alt="CTP-EOS — The Disclosure Linux. The non-human operating system from C-domain." width="154" height="638"  /></picture>
                   </a>
                   <a href="https://ctp-eos.github.io/sponsors/" target="_blank" rel="noopener noreferrer" aria-label="CTP-EOS — Become a corporate sponsor">
-                    <img data-src="assets/branding/ctp-eos-sponsors-skyscraper-hc.jpg" alt="CTP-EOS — The Disclosure Linux. The higher-consciousness operating system from C-domain. Become a corporate sponsor." width="154" height="638" />
+                    <picture><source media="(max-width: 800px)" data-srcset="assets/branding/ctp-eos-sponsors-skyscraper-hc-154.jpg" /><img data-src="assets/branding/ctp-eos-sponsors-skyscraper-hc.jpg" alt="CTP-EOS — The Disclosure Linux. The higher-consciousness operating system from C-domain. Become a corporate sponsor." width="154" height="638"  /></picture>
                   </a>
                   <a href="https://github.com/ctp-eos" target="_blank" rel="noopener noreferrer" aria-label="CTP-EOS — The Disclosure Linux">
-                    <img data-src="assets/branding/ctp-eos-skyscraper-hc.jpg" alt="CTP-EOS — The Disclosure Linux. The higher-consciousness operating system from C-domain." width="154" height="638" />
+                    <picture><source media="(max-width: 800px)" data-srcset="assets/branding/ctp-eos-skyscraper-hc-154.jpg" /><img data-src="assets/branding/ctp-eos-skyscraper-hc.jpg" alt="CTP-EOS — The Disclosure Linux. The higher-consciousness operating system from C-domain." width="154" height="638"  /></picture>
                   </a>
                 </div>
 <script>
@@ -318,7 +318,7 @@
                 if(!rot) return;
                 var items=rot.querySelectorAll('a');
                 if(items.length<2) return;
-                function loadSky(a){ var im=a.querySelector('img'); if(im && !im.getAttribute('src') && im.dataset.src){ im.src=im.dataset.src; } }
+                function loadSky(a){ var s=a.querySelector('source'); if(s&&s.hasAttribute('data-srcset')){ s.setAttribute('srcset',s.getAttribute('data-srcset')); s.removeAttribute('data-srcset'); } var im=a.querySelector('img'); if(im && !im.getAttribute('src') && im.dataset.src){ im.src=im.dataset.src; } }
                 var cur=Math.floor(Math.random()*items.length);
                 loadSky(items[cur]);
                 items[cur].classList.add('on');
@@ -336,6 +336,6 @@
           </section>
           <section class="block" id="ctpverse-sites" aria-label="CTPVerse Sites">
             <div class="block-title">CTPVerse Sites</div>
-            <div class="block-body" style="line-height:0;"><a id="ctpverse-sites-link" style="display:block; line-height:0;" href="https://ctpverse.github.io/" target="_blank" rel="noopener" title="CTPVerse — visit the live site"><img id="ctpverse-sites-img" src="https://ctpverse.github.io/images/branding/ctpverse-org-avatar.jpg" alt="CTPVerse" width="1024" height="1024" style="display:block; width:100%; height:auto;" /></a></div>
+            <div class="block-body" style="line-height:0;"><a id="ctpverse-sites-link" style="display:block; line-height:0;" href="https://ctpverse.github.io/" target="_blank" rel="noopener" title="CTPVerse — visit the live site"><img id="ctpverse-sites-img" src="/assets/sites/ctpverse-org-avatar-mobile.jpg" alt="CTPVerse" width="360" height="360" style="display:block; width:100%; height:auto;" /></a></div>
           </section>
 </div>
