@@ -22,7 +22,7 @@
     --header-grad:linear-gradient(to bottom,#4B66FF 0%,#3345FD 45%,#2233A7 100%);
     --title-grad:linear-gradient(to bottom,#3345FD,#2233A7);
     --nav-bg:#000000; --strip-bg:#0000FE;
-    --mark-bg:#000000; --mark-text:#FFFFFF; --hover-border:#0000FE;
+    --mark-bg:#2233A7; --mark-text:#FFFFFF; --title-text:#FFFFFF; --hover-border:#0000FE;
   }
   /* Masthead sync: title matches the CTP mark box (--mark-text). */
   :root[data-theme="ctp-phase-i"] .masthead .wordmark .name{color:#FFFFFF}
@@ -63,7 +63,7 @@
     --header-grad:linear-gradient(to bottom,#4B66FF 0%,#3345FD 45%,#2233A7 100%);
     --title-grad:linear-gradient(to bottom,#4B66FF,#3345FD);
     --nav-bg:#000000; --strip-bg:#3345FD;
-    --mark-bg:#000000; --mark-text:#FFFFFF; --hover-border:#3345FD;
+    --mark-bg:#2233A7; --mark-text:#E9EDFF; --title-text:#FFFFFF; --hover-border:#3345FD;
   }
   /* Masthead sync: title matches the CTP mark box (--mark-text). */
   :root[data-theme="club-ctp-light"] .masthead .wordmark .name{color:#FFFFFF}
@@ -103,7 +103,7 @@
     --header-grad:linear-gradient(to bottom,#4B66FF 0%,#3345FD 45%,#2233A7 100%);
     --title-grad:linear-gradient(to bottom,#3345FD,#2233A7);
     --nav-bg:#000000; --strip-bg:#2233A7;
-    --mark-bg:#0A0A2E; --mark-text:#E9EDFF; --hover-border:#3345FD;
+    --mark-bg:#0A0A2E; --mark-text:#8597F9; --title-text:#E9EDFF; --hover-border:#3345FD;
   }
   /* Masthead sync: title matches the CTP mark box (--mark-text). */
   :root[data-theme="club-ctp-medium"] .masthead .wordmark .name{color:#E9EDFF}
@@ -143,7 +143,7 @@
     --header-grad:linear-gradient(to bottom,#4B66FF 0%,#3345FD 45%,#0A0A2E 100%);
     --title-grad:linear-gradient(to bottom,#3345FD,#2233A7);
     --nav-bg:#000000; --strip-bg:#2233A7;
-    --mark-bg:#0A0A2E; --mark-text:#8597F9; --hover-border:#4B66FF;
+    --mark-bg:#8597F9; --mark-text:#2233A7; --title-text:#8597F9; --hover-border:#4B66FF;
   }
   /* CLUB CTP LEFT COLUMN — MEDIUM-DARK: darker inverted panels (same inversion as 2006 original) */
   :root[data-theme="club-ctp-medium-dark"] .col-left .block{background:#000000; border:1px solid #4B66FF; color:#FFFFFF; --text:#FFFFFF; --text-2:#FFFFFF; --text-3:#FFFFFF; --muted:#A9B8FF; --heading:#FFFFFF; --link:#FFFFFF; --link-hover:#A9B8FF}
@@ -180,7 +180,7 @@
     --header-grad:linear-gradient(to bottom,#4B66FF 0%,#3345FD 45%,#000000 100%);
     --title-grad:linear-gradient(to bottom,#3345FD,#2233A7);
     --nav-bg:#000000; --strip-bg:#2233A7;
-    --mark-bg:#0A0A2E; --mark-text:#8597F9; --hover-border:#4B66FF;
+    --mark-bg:#8597F9; --mark-text:#0A0A2E; --title-text:#8597F9; --hover-border:#4B66FF;
   }
   /* CLUB CTP LEFT COLUMN — DARK: darker inverted panels (same inversion as 2006 original) */
   :root[data-theme="club-ctp-dark"] .col-left .block{background:#000000; border:1px solid #4B66FF; color:#FFFFFF; --text:#FFFFFF; --text-2:#FFFFFF; --text-3:#FFFFFF; --muted:#A9B8FF; --heading:#FFFFFF; --link:#FFFFFF; --link-hover:#A9B8FF}
@@ -215,7 +215,7 @@
     --border-soft:#2A3A42; --border-faint:#1A262C; --input-bg:#0F1A20; --input-focus:#12303F;
     --btn-bg:#1A2E38; --btn-text:#E6EEF1; --header-grad:linear-gradient(to bottom,#4CB8D4 0%,#2AA5C4 45%,#0F2A36 100%);
     --title-grad:linear-gradient(to bottom,#2AA5C4,#0A0F14); --nav-bg:#05080A; --strip-bg:#05080A;
-    --mark-bg:#0F1A20; --mark-text:#7ED4E8; --hover-border:#2AA5C4;
+    --mark-bg:#7ED4E8; --mark-text:#0A0F14; --title-text:#7ED4E8; --hover-border:#2AA5C4;
   }
   /* LIGHT — the original bright blue / white / black Nuke look */
   :root, :root[data-theme="light"]{
@@ -227,7 +227,7 @@
     --border-soft:#99aabb; --border-faint:#ccd5dd; --input-bg:#ffffff; --input-focus:#f2f8fc;
     --btn-bg:#e7e7e7; --btn-text:#000000; --header-grad:linear-gradient(to bottom,#3399cc 0%,#006699 45%,#003366 100%);
     --title-grad:linear-gradient(to bottom,#006699,#003366); --nav-bg:#000000; --strip-bg:#000000;
-    --mark-bg:#000000; --mark-text:#ffffff; --hover-border:#000000;
+    --mark-bg:#003366; --mark-text:#e9edf1; --title-text:#ffffff; --hover-border:#000000;
   }
   /* MEDIUM — softer mid-tone slate-blue, grey panels, easier on the eyes than full white */
   :root[data-theme="medium"]{
@@ -239,7 +239,7 @@
     --border-soft:#6f8aa0; --border-faint:#8fa6b8; --input-bg:#eef3f7; --input-focus:#ffffff;
     --btn-bg:#c2d0dd; --btn-text:#0d1d2b; --header-grad:linear-gradient(to bottom,#4f7d9d 0%,#3d698c 45%,#1f425f 100%);
     --title-grad:linear-gradient(to bottom,#3d698c,#1f425f); --nav-bg:#132c42; --strip-bg:#132c42;
-    --mark-bg:#263645; --mark-text:#eef3f7; --hover-border:#0d1d2b;
+    --mark-bg:#12334f; --mark-text:#8fa6b8; --title-text:#eef3f7; --hover-border:#0d1d2b;
   }
   /* CTP-EOS Cynamic (default) — Artix Linux cyan blue (default) / dark gray / white / black, a dark theme, first in the tabs */
   :root[data-theme="eos"]{
@@ -251,10 +251,10 @@
     --border-soft:#4b5563; --border-faint:#374151; --input-bg:#0d1b24; --input-focus:#12303f;
     --btn-bg:#374151; --btn-text:#ffffff; --header-grad:linear-gradient(to bottom,#4dc9f5 0%,#00aeef 45%,#0d1b24 100%);
     --title-grad:linear-gradient(to bottom,#00aeef,#1f2937); --nav-bg:#000000; --strip-bg:#000000;
-    --mark-bg:#0d1b24; --mark-text:#5ed4ff; --hover-border:#5ed4ff;
+    --mark-bg:#5ed4ff; --mark-text:#1f2937; --title-text:#5ed4ff; --hover-border:#5ed4ff;
   }
   /* Cynamic: the title sits on the bright cyan header gradient, so it takes the dark mark-square colour. */
-  :root[data-theme="eos"] .site-head h1{color:var(--mark-bg); text-shadow:0 1px 2px rgba(255,255,255,.35)}
+  :root[data-theme="eos"] .site-head h1{color:#0d1b24; text-shadow:0 1px 2px rgba(255,255,255,.35)}
 
   /* ===== The 4 CTP-EOS themes generated from the official CTP EOS logo — deep navy #011631 / #021d38, steel blue #062f4f / #0b395d, silver #c0c8d0, white #ffffff, CTP EOS cyan #00AEEF ===== */
   /* CTP-EOS LIGHT — bg #eaf2f8, panels white, primary #062f4f with #00AEEF accents, text #011631 */
@@ -267,7 +267,7 @@
     --border-soft:#9db8cc; --border-faint:#d7e3ee; --input-bg:#ffffff; --input-focus:#eaf2f8;
     --btn-bg:#d7e3ee; --btn-text:#011631; --header-grad:linear-gradient(to bottom,#0b395d 0%,#062f4f 45%,#011631 100%);
     --title-grad:linear-gradient(to bottom,#0b395d,#062f4f); --nav-bg:#011631; --strip-bg:#011631;
-    --mark-bg:#062f4f; --mark-text:#eaf2f8; --hover-border:#00aeef;
+    --mark-bg:#062f4f; --mark-text:#eaf2f8; --title-text:#eaf2f8; --hover-border:#00aeef;
   }
   /* CTP-EOS MEDIUM — bg #9db8cc, panels #d7e3ee, primary #0b395d, text #011631 */
   :root[data-theme="eos-medium"]{
@@ -279,7 +279,7 @@
     --border-soft:#7a9bb3; --border-faint:#9db8cc; --input-bg:#eaf2f8; --input-focus:#ffffff;
     --btn-bg:#eaf2f8; --btn-text:#011631; --header-grad:linear-gradient(to bottom,#12507d 0%,#0b395d 45%,#062f4f 100%);
     --title-grad:linear-gradient(to bottom,#0b395d,#062f4f); --nav-bg:#011631; --strip-bg:#011631;
-    --mark-bg:#062f4f; --mark-text:#eaf2f8; --hover-border:#00aeef;
+    --mark-bg:#0b395d; --mark-text:#9db8cc; --title-text:#eaf2f8; --hover-border:#00aeef;
   }
   /* CTP-EOS MEDIUM DARK — bg #062f4f, panels #0b395d, primary #00AEEF, text #eaf2f8 */
   :root[data-theme="eos-medium-dark"]{
@@ -291,7 +291,7 @@
     --border-soft:#2a5a7f; --border-faint:#062f4f; --input-bg:#021d38; --input-focus:#062f4f;
     --btn-bg:#062f4f; --btn-text:#eaf2f8; --header-grad:linear-gradient(to bottom,#00aeef 0%,#0b395d 45%,#011631 100%);
     --title-grad:linear-gradient(to bottom,#0b395d,#062f4f); --nav-bg:#011631; --strip-bg:#011631;
-    --mark-bg:#021d38; --mark-text:#7ed6ff; --hover-border:#00aeef;
+    --mark-bg:#7ed6ff; --mark-text:#062f4f; --title-text:#7ed6ff; --hover-border:#00aeef;
   }
   /* CTP-EOS DARK — bg #011631, panels #021d38, primary #00AEEF, text #ffffff */
   :root[data-theme="eos-dark"]{
@@ -303,7 +303,7 @@
     --border-soft:#0b395d; --border-faint:#062f4f; --input-bg:#011631; --input-focus:#062f4f;
     --btn-bg:#062f4f; --btn-text:#ffffff; --header-grad:linear-gradient(to bottom,#00aeef 0%,#062f4f 45%,#011631 100%);
     --title-grad:linear-gradient(to bottom,#062f4f,#021d38); --nav-bg:#000000; --strip-bg:#000000;
-    --mark-bg:#011631; --mark-text:#5ed4ff; --hover-border:#00aeef;
+    --mark-bg:#5ed4ff; --mark-text:#011631; --title-text:#5ed4ff; --hover-border:#00aeef;
   }
   /* CTP SPACE CADET LIGHT — base #333365, light variant, bg #E8E8F2, panels white, text #1A1A33 */
   :root[data-theme="space-cadet-light"]{
@@ -315,7 +315,7 @@
     --border-soft:#9A9AB8; --border-faint:#D5D5E8; --input-bg:#FFFFFF; --input-focus:#E8E8F2;
     --btn-bg:#D5D5E8; --btn-text:#1A1A33; --header-grad:linear-gradient(to bottom,#4A4A80 0%,#333365 45%,#1A1A33 100%);
     --title-grad:linear-gradient(to bottom,#4A4A80,#333365); --nav-bg:#1A1A33; --strip-bg:#1A1A33;
-    --mark-bg:#FFFFFF; --mark-text:#333365; --hover-border:#333365;
+    --mark-bg:#333365; --mark-text:#E8E8F2; --title-text:#333365; --hover-border:#333365;
   }
   /* CTP SPACE CADET MEDIUM — base #333365, bg #8F8FB0, panels #B8B8CC, text #1A1A33 */
   :root[data-theme="space-cadet-medium"]{
@@ -327,7 +327,7 @@
     --border-soft:#6E6E94; --border-faint:#8F8FB0; --input-bg:#E8E8F2; --input-focus:#FFFFFF;
     --btn-bg:#E8E8F2; --btn-text:#1A1A33; --header-grad:linear-gradient(to bottom,#4A4A80 0%,#333365 45%,#1A1A33 100%);
     --title-grad:linear-gradient(to bottom,#4A4A80,#333365); --nav-bg:#1A1A33; --strip-bg:#1A1A33;
-    --mark-bg:#333365; --mark-text:#E8E8F2; --hover-border:#333365;
+    --mark-bg:#2A2A55; --mark-text:#8F8FB0; --title-text:#E8E8F2; --hover-border:#333365;
   }
   /* CTP SPACE CADET MEDIUM DARK — base #333365, bg #333365, panels #45457C, text #E8E8F0 */
   :root[data-theme="space-cadet-medium-dark"]{
@@ -339,7 +339,7 @@
     --border-soft:#5A5A94; --border-faint:#333365; --input-bg:#26264D; --input-focus:#333365;
     --btn-bg:#333365; --btn-text:#E8E8F0; --header-grad:linear-gradient(to bottom,#9A9AD0 0%,#45457C 45%,#1A1A33 100%);
     --title-grad:linear-gradient(to bottom,#45457C,#333365); --nav-bg:#1A1A33; --strip-bg:#1A1A33;
-    --mark-bg:#26264D; --mark-text:#B8B8E8; --hover-border:#9A9AD0;
+    --mark-bg:#B8B8E8; --mark-text:#333365; --title-text:#B8B8E8; --hover-border:#9A9AD0;
   }
   /* CTP SPACE CADET DARK — base #333365, bg #14142B, panels #1F1F40, text #FFFFFF */
   :root[data-theme="space-cadet-dark"]{
@@ -351,7 +351,7 @@
     --border-soft:#333365; --border-faint:#1F1F40; --input-bg:#14142B; --input-focus:#1F1F40;
     --btn-bg:#1F1F40; --btn-text:#FFFFFF; --header-grad:linear-gradient(to bottom,#8A8AC8 0%,#1F1F40 45%,#14142B 100%);
     --title-grad:linear-gradient(to bottom,#1F1F40,#14142B); --nav-bg:#000000; --strip-bg:#000000;
-    --mark-bg:#14142B; --mark-text:#A8A8E0; --hover-border:#8A8AC8;
+    --mark-bg:#A8A8E0; --mark-text:#14142B; --title-text:#A8A8E0; --hover-border:#8A8AC8;
   }
   /* CTP FOUNDER — bg #16394b, panels #184e67, primary #4c9cbd, text #ffffff */
   :root[data-theme="founder"]{
@@ -363,7 +363,7 @@
     --border-soft:#2a5a7f; --border-faint:#16394b; --input-bg:#0c2536; --input-focus:#16394b;
     --btn-bg:#184e67; --btn-text:#ffffff; --header-grad:linear-gradient(to bottom,#4c9cbd 0%,#184e67 45%,#0c2536 100%);
     --title-grad:linear-gradient(to bottom,#184e67,#16394b); --nav-bg:#071c28; --strip-bg:#071c28;
-    --mark-bg:#0c2536; --mark-text:#8fd8ef; --hover-border:#8fd8ef;
+    --mark-bg:#8fd8ef; --mark-text:#16394b; --title-text:#8fd8ef; --hover-border:#8fd8ef;
   }
   /* CTP FOUNDER LIGHT — bg #e8f1f6, panels white, primary #16394b with #1b6d92 accents, text #071c28 */
   :root[data-theme="founder-light"]{
@@ -375,7 +375,7 @@
     --border-soft:#7a9bb3; --border-faint:#c7dbe6; --input-bg:#ffffff; --input-focus:#e8f1f6;
     --btn-bg:#c7dbe6; --btn-text:#071c28; --header-grad:linear-gradient(to bottom,#1b6d92 0%,#16394b 45%,#071c28 100%);
     --title-grad:linear-gradient(to bottom,#1b6d92,#16394b); --nav-bg:#071c28; --strip-bg:#071c28;
-    --mark-bg:#ffffff; --mark-text:#16394b; --hover-border:#1b6d92;
+    --mark-bg:#16394b; --mark-text:#e8f1f6; --title-text:#16394b; --hover-border:#1b6d92;
   }
   /* CTP FOUNDER MEDIUM — bg #7a9db3, panels #c7dbe6, primary #16394b, text #071c28 */
   :root[data-theme="founder-medium"]{
@@ -387,7 +387,7 @@
     --border-soft:#5a7f96; --border-faint:#7a9db3; --input-bg:#e8f1f6; --input-focus:#ffffff;
     --btn-bg:#e8f1f6; --btn-text:#071c28; --header-grad:linear-gradient(to bottom,#2a7ba0 0%,#16394b 45%,#071c28 100%);
     --title-grad:linear-gradient(to bottom,#16394b,#0c2536); --nav-bg:#071c28; --strip-bg:#071c28;
-    --mark-bg:#16394b; --mark-text:#e8f1f6; --hover-border:#1b6d92;
+    --mark-bg:#0c2536; --mark-text:#7a9db3; --title-text:#e8f1f6; --hover-border:#1b6d92;
   }
   /* CTP FOUNDER MEDIUM DARK — bg #0c2536, panels #16394b, primary #4c9cbd, text #eaf2f8 */
   :root[data-theme="founder-medium-dark"]{
@@ -399,7 +399,7 @@
     --border-soft:#2a5a7f; --border-faint:#0c2536; --input-bg:#071c28; --input-focus:#0c2536;
     --btn-bg:#16394b; --btn-text:#eaf2f8; --header-grad:linear-gradient(to bottom,#4c9cbd 0%,#16394b 45%,#071c28 100%);
     --title-grad:linear-gradient(to bottom,#16394b,#0c2536); --nav-bg:#071c28; --strip-bg:#071c28;
-    --mark-bg:#071c28; --mark-text:#8fd8ef; --hover-border:#4c9cbd;
+    --mark-bg:#8fd8ef; --mark-text:#0c2536; --title-text:#8fd8ef; --hover-border:#4c9cbd;
   }
   /* CTP FOUNDER DARK — bg #030f19, panels #071c28, primary #4c9cbd, text #ffffff */
   :root[data-theme="founder-dark"]{
@@ -411,7 +411,7 @@
     --border-soft:#184e67; --border-faint:#16394b; --input-bg:#030f19; --input-focus:#16394b;
     --btn-bg:#16394b; --btn-text:#ffffff; --header-grad:linear-gradient(to bottom,#4c9cbd 0%,#16394b 45%,#030f19 100%);
     --title-grad:linear-gradient(to bottom,#16394b,#071c28); --nav-bg:#000000; --strip-bg:#000000;
-    --mark-bg:#030f19; --mark-text:#8fd8ef; --hover-border:#4c9cbd;
+    --mark-bg:#8fd8ef; --mark-text:#030f19; --title-text:#8fd8ef; --hover-border:#4c9cbd;
   }
   /* CTP MIDNIGHT BLUE — dark navy, bg #0A1128, panels #141D33, accent #5B8DEF, text #E8EEF7 */
   :root[data-theme="midnight-blue"]{
@@ -423,7 +423,7 @@
     --border-soft:#2A3A5E; --border-faint:#141D33; --input-bg:#0A1128; --input-focus:#141D33;
     --btn-bg:#141D33; --btn-text:#E8EEF7; --header-grad:linear-gradient(to bottom,#5B8DEF 0%,#141D33 45%,#0A1128 100%);
     --title-grad:linear-gradient(to bottom,#5B8DEF,#141D33); --nav-bg:#05081A; --strip-bg:#05081A;
-    --mark-bg:#0A1128; --mark-text:#8FB4FF; --hover-border:#5B8DEF;
+    --mark-bg:#8FB4FF; --mark-text:#0A1128; --title-text:#8FB4FF; --hover-border:#5B8DEF;
   }
   /* CTP MIDNIGHT — black with light-grey accents, bg #000000, panels #111111, text #E8E8E8 */
   :root[data-theme="midnight"]{
@@ -435,7 +435,7 @@
     --border-soft:#333333; --border-faint:#111111; --input-bg:#000000; --input-focus:#111111;
     --btn-bg:#111111; --btn-text:#E8E8E8; --header-grad:linear-gradient(to bottom,#B8B8B8 0%,#111111 45%,#000000 100%);
     --title-grad:linear-gradient(to bottom,#B8B8B8,#111111); --nav-bg:#000000; --strip-bg:#000000;
-    --mark-bg:#000000; --mark-text:#E0E0E0; --hover-border:#B8B8B8;
+    --mark-bg:#E0E0E0; --mark-text:#000000; --title-text:#E0E0E0; --hover-border:#B8B8B8;
   }
   /* CTPETEAMS — Midnight black-and-white, title and mark letters in the bright blue sampled from the CTPETEAMS triangle glow (#5ED0F0). Default template for CTPETEAMS. */
 :root[data-theme="ctpeteams"]{
@@ -447,7 +447,7 @@
     --border-soft:#333333; --border-faint:#111111; --input-bg:#000000; --input-focus:#111111;
     --btn-bg:#111111; --btn-text:#E8E8E8; --header-grad:#000000;
     --title-grad:linear-gradient(to bottom,#222222,#000000); --nav-bg:#000000; --strip-bg:#000000;
-    --mark-bg:#000000; --mark-text:#5ED0F0; --hover-border:#B8B8B8;
+    --mark-bg:#E0E0E0; --mark-text:#000000; --title-text:#5ED0F0; --hover-border:#B8B8B8;
   }
   /* CTPETEAMS: module title headers take the triangle blue, on a dark strip so they read. */
 :root[data-theme="ctpeteams"] .block-title{color:#5ED0F0}
@@ -461,7 +461,7 @@
     --border-soft:#333333; --border-faint:#111111; --input-bg:#000000; --input-focus:#111111;
     --btn-bg:#111111; --btn-text:#E8E8E8; --header-grad:#000000;
     --title-grad:linear-gradient(to bottom,#222222,#000000); --nav-bg:#000000; --strip-bg:#000000;
-    --mark-bg:#000000; --mark-text:#F0A75E; --hover-border:#B8B8B8;
+    --mark-bg:#E0E0E0; --mark-text:#000000; --title-text:#F0A75E; --hover-border:#B8B8B8;
   }
   /* CTPENN: module title headers take the lighter orange, on a dark strip so they read. */
 :root[data-theme="ctpenn"] .block-title{color:#F0A75E}
@@ -475,7 +475,7 @@
     --border-soft:#333333; --border-faint:#1a1a1a; --input-bg:#0a0a0a; --input-focus:#1a1a1a;
     --btn-bg:#1a1a1a; --btn-text:#ffffff; --header-grad:linear-gradient(to bottom,#00aeef 0%,#1a1a1a 45%,#000000 100%);
     --title-grad:linear-gradient(to bottom,#00aeef,#1a1a1a); --nav-bg:#000000; --strip-bg:#000000;
-    --mark-bg:#0a0a0a; --mark-text:#5ed4ff; --hover-border:#00aeef;
+    --mark-bg:#5ed4ff; --mark-text:#000000; --title-text:#5ed4ff; --hover-border:#00aeef;
   }
   /* CTP TECKNOTRONIC MATRIX — black and dark gray, phosphor terminal green highlights */
   :root[data-theme="tecknotronic-matrix"]{
@@ -487,7 +487,7 @@
     --border-soft:#333333; --border-faint:#1a1a1a; --input-bg:#0a0a0a; --input-focus:#1a1a1a;
     --btn-bg:#1a1a1a; --btn-text:#ffffff; --header-grad:linear-gradient(to bottom,#00ff41 0%,#1a1a1a 45%,#000000 100%);
     --title-grad:linear-gradient(to bottom,#00ff41,#1a1a1a); --nav-bg:#000000; --strip-bg:#000000;
-    --mark-bg:#0a0a0a; --mark-text:#5eff8a; --hover-border:#00ff41;
+    --mark-bg:#5eff8a; --mark-text:#000000; --title-text:#5eff8a; --hover-border:#00ff41;
   }
   /* CTPIX — Artix Linux site theme (artixlinux.org/default.css): bg #0b0a0a, panels #1b1a1a, text #d9d9d9, headings #eaeaea, links #53bffc, hover #ccf */
   :root[data-theme="ctpix"]{
@@ -499,7 +499,7 @@
     --border-soft:#767676; --border-faint:#1b1a1a; --input-bg:#111; --input-focus:#1b1a1a;
     --btn-bg:#0f3147; --btn-text:#d9d9d9; --header-grad:linear-gradient(to bottom,#0f3147 0%,#1b1a1a 45%,#0b0a0a 100%);
     --title-grad:linear-gradient(to bottom,#53bffc,#4499ff); --nav-bg:#000000; --strip-bg:#000000;
-    --mark-bg:#0b0a0a; --mark-text:#eaeaea; --hover-border:#53bffc;
+    --mark-bg:#eaeaea; --mark-text:#0b0a0a; --title-text:#eaeaea; --hover-border:#53bffc;
   }
   /* ===== The 4 C-domain themes — palette from the C-domain artwork: deep dark navy, luminous cyan-blue filaments, violet/magenta accents, pale blue-white star highlights ===== */
   /* C-DOMAIN LIGHT — bg #e8ecf9, panels #ffffff / #f2f4fd, text #1c2447, headings #10142e, links #2f6fd0, hover #1b4fa8, accent #6a5ae0 */
@@ -512,7 +512,7 @@
     --border-soft:#a3aed6; --border-faint:#d5dbf2; --input-bg:#ffffff; --input-focus:#f2f4fd;
     --btn-bg:#d5dbf2; --btn-text:#1c2447; --header-grad:linear-gradient(to bottom,#333c6e 0%,#232a52 45%,#10142e 100%);
     --title-grad:linear-gradient(to bottom,#2f6fd0,#1b4fa8); --nav-bg:#10142e; --strip-bg:#10142e;
-    --mark-bg:#ffffff; --mark-text:#2f6fd0; --hover-border:#6a5ae0;
+    --mark-bg:#10142e; --mark-text:#e8ecf9; --title-text:#2f6fd0; --hover-border:#6a5ae0;
   }
   /* C-DOMAIN MEDIUM — bg #2a3260, panels #333c6e / #2b3160, text #e2e8ff, headings #f5f7ff, links #8fd0ff, hover #e0efff, accent #a89aff */
   :root[data-theme="cdomain-medium"]{
@@ -524,7 +524,7 @@
     --border-soft:#4c58a0; --border-faint:#39427c; --input-bg:#2b3160; --input-focus:#333c6e;
     --btn-bg:#3d4680; --btn-text:#e2e8ff; --header-grad:linear-gradient(to bottom,#3d4680 0%,#333c6e 45%,#2a3260 100%);
     --title-grad:linear-gradient(to bottom,#333c6e,#2b3160); --nav-bg:#232a52; --strip-bg:#232a52;
-    --mark-bg:#2b3160; --mark-text:#f5f7ff; --hover-border:#a89aff;
+    --mark-bg:#f5f7ff; --mark-text:#2a3260; --title-text:#f5f7ff; --hover-border:#a89aff;
   }
   /* C-DOMAIN MEDIUM DARK — bg #141a38, panels #1c2247 / #171b36, text #dde5ff, headings #f2f5ff, links #7cc8ff, hover #d6e8ff, accent #9a8cff */
   :root[data-theme="cdomain-medium-dark"]{
@@ -536,7 +536,7 @@
     --border-soft:#39406e; --border-faint:#262c52; --input-bg:#171b36; --input-focus:#1c2247;
     --btn-bg:#2a3260; --btn-text:#dde5ff; --header-grad:linear-gradient(to bottom,#2a3260 0%,#1c2247 45%,#141a38 100%);
     --title-grad:linear-gradient(to bottom,#1c2247,#171b36); --nav-bg:#171b36; --strip-bg:#171b36;
-    --mark-bg:#171b36; --mark-text:#f2f5ff; --hover-border:#9a8cff;
+    --mark-bg:#f2f5ff; --mark-text:#141a38; --title-text:#f2f5ff; --hover-border:#9a8cff;
   }
   /* C-DOMAIN DARK — bg #070b1d, panels #10142e / #0b0f26, text #d9e4ff, headings #f0f4ff, links #6fc4ff, hover #cfe6ff, accent #8a7cff, nav links #8fb8ff */
   :root[data-theme="cdomain-dark"]{
@@ -548,7 +548,7 @@
     --border-soft:#2c3565; --border-faint:#1c2247; --input-bg:#0b0f26; --input-focus:#10142e;
     --btn-bg:#1c2247; --btn-text:#d9e4ff; --header-grad:linear-gradient(to bottom,#1c2247 0%,#10142e 45%,#070b1d 100%);
     --title-grad:linear-gradient(to bottom,#10142e,#0b0f26); --nav-bg:#0b0f26; --strip-bg:#0b0f26;
-    --mark-bg:#0b0f26; --mark-text:#f0f4ff; --hover-border:#8a7cff;
+    --mark-bg:#f0f4ff; --mark-text:#070b1d; --title-text:#f0f4ff; --hover-border:#8a7cff;
   }
   /* ===== The 4 Frey themes — palette from the Frey Grey Blue swatches: #294155, #6B879B, #243A4C, #8FADC3, #12283B, #9AB9CF, #AECBDC, #4E6875, #3A5364, #20374B ===== */
   /* FREY LIGHT — pale backgrounds #AECBDC / #9AB9CF, panels white, text #12283B / #243A4C, accents #294155 / #3A5364 */
@@ -561,7 +561,7 @@
     --border-soft:#6b879b; --border-faint:#aecbdc; --input-bg:#ffffff; --input-focus:#aecbdc;
     --btn-bg:#9ab9cf; --btn-text:#12283b; --header-grad:linear-gradient(to bottom,#3a5364 0%,#294155 45%,#12283b 100%);
     --title-grad:linear-gradient(to bottom,#294155,#243a4c); --nav-bg:#12283b; --strip-bg:#12283b;
-    --mark-bg:#ffffff; --mark-text:#294155; --hover-border:#294155;
+    --mark-bg:#12283b; --mark-text:#aecbdc; --title-text:#294155; --hover-border:#294155;
   }
   /* FREY MEDIUM — mid-tone backgrounds #8FADC3 / #6B879B, panels #AECBDC, text #12283B */
   :root[data-theme="frey-medium"]{
@@ -573,7 +573,7 @@
     --border-soft:#4e6875; --border-faint:#6b879b; --input-bg:#9ab9cf; --input-focus:#aecbdc;
     --btn-bg:#9ab9cf; --btn-text:#12283b; --header-grad:linear-gradient(to bottom,#4e6875 0%,#3a5364 45%,#243a4c 100%);
     --title-grad:linear-gradient(to bottom,#3a5364,#294155); --nav-bg:#12283b; --strip-bg:#12283b;
-    --mark-bg:#12283b; --mark-text:#ffffff; --hover-border:#12283b;
+    --mark-bg:#12283b; --mark-text:#8fadc3; --title-text:#ffffff; --hover-border:#12283b;
   }
   /* FREY MEDIUM DARK — darker backgrounds #3A5364 / #4E6875, panels #3A5364, text #AECBDC / #9AB9CF */
   :root[data-theme="frey-medium-dark"]{
@@ -585,7 +585,7 @@
     --border-soft:#6b879b; --border-faint:#294155; --input-bg:#243a4c; --input-focus:#3a5364;
     --btn-bg:#4e6875; --btn-text:#aecbdc; --header-grad:linear-gradient(to bottom,#6b879b 0%,#4e6875 45%,#243a4c 100%);
     --title-grad:linear-gradient(to bottom,#4e6875,#3a5364); --nav-bg:#243a4c; --strip-bg:#243a4c;
-    --mark-bg:#243a4c; --mark-text:#ffffff; --hover-border:#9ab9cf;
+    --mark-bg:#ffffff; --mark-text:#294155; --title-text:#ffffff; --hover-border:#9ab9cf;
   }
   /* FREY DARK — darkest backgrounds #12283B / #20374B / #243A4C, panels #20374B, text #AECBDC / #9AB9CF, accents #6B879B / #8FADC3 */
   :root[data-theme="frey-dark"]{
@@ -597,7 +597,7 @@
     --border-soft:#3a5364; --border-faint:#243a4c; --input-bg:#12283b; --input-focus:#20374b;
     --btn-bg:#243a4c; --btn-text:#aecbdc; --header-grad:linear-gradient(to bottom,#243a4c 0%,#20374b 45%,#12283b 100%);
     --title-grad:linear-gradient(to bottom,#20374b,#12283b); --nav-bg:#12283b; --strip-bg:#12283b;
-    --mark-bg:#12283b; --mark-text:#ffffff; --hover-border:#8fadc3;
+    --mark-bg:#ffffff; --mark-text:#12283b; --title-text:#ffffff; --hover-border:#8fadc3;
   }
   /* DARK — deep navy / black panels, pale blue text, same Nuke structure */
   :root[data-theme="dark"]{
@@ -609,7 +609,7 @@
     --border-soft:#2f5a84; --border-faint:#23405e; --input-bg:#0a1a2c; --input-focus:#132c46;
     --btn-bg:#2b4d6d; --btn-text:#ffffff; --header-grad:linear-gradient(to bottom,#1d4e73 0%,#123a5c 45%,#081c31 100%);
     --title-grad:linear-gradient(to bottom,#1d4e73,#0a2742); --nav-bg:#000000; --strip-bg:#000000;
-    --mark-bg:#0f2236; --mark-text:#99ccff; --hover-border:#99ccff;
+    --mark-bg:#99ccff; --mark-text:#060d16; --title-text:#99ccff; --hover-border:#99ccff;
   }
   /* ===== The 12 CTP-EOS GitHub IO themes — exact colours from that stylesheet, mapped onto the dashboard variables ===== */
   /* NUKE DARK — bg #0a0d14, panel #111622, primary #00f3ff, secondary #00ff66, text #e2e8f0 */
@@ -622,7 +622,7 @@
     --border-soft:#1e3a54; --border-faint:#141a27; --input-bg:#05080f; --input-focus:#141a27;
     --btn-bg:#1e2638; --btn-text:#e2e8f0; --header-grad:linear-gradient(to bottom,#1e2638 0%,#141a27 100%);
     --title-grad:linear-gradient(to bottom,#0f2c42,#162032); --nav-bg:#05080f; --strip-bg:#05080f;
-    --mark-bg:#05080f; --mark-text:#00f3ff; --hover-border:#00f3ff;
+    --mark-bg:#00f3ff; --mark-text:#0a0d14; --title-text:#00f3ff; --hover-border:#00f3ff;
   }
   /* MATRIX — bg #030803, panel #0a140a, primary #00ff41, secondary #39ff14, text #bbf7d0 */
   :root[data-theme="matrix"]{
@@ -634,7 +634,7 @@
     --border-soft:#0f4d0f; --border-faint:#081608; --input-bg:#020502; --input-focus:#081608;
     --btn-bg:#102610; --btn-text:#bbf7d0; --header-grad:linear-gradient(to bottom,#102610 0%,#081608 100%);
     --title-grad:linear-gradient(to bottom,#0d380d,#081d08); --nav-bg:#020502; --strip-bg:#020502;
-    --mark-bg:#020502; --mark-text:#00ff41; --hover-border:#00ff41;
+    --mark-bg:#00ff41; --mark-text:#030803; --title-text:#00ff41; --hover-border:#00ff41;
   }
   /* AMBER — bg #0d0900, panel #171102, primary #ffaa00, secondary #ffd700, text #ffedd5 */
   :root[data-theme="amber"]{
@@ -646,7 +646,7 @@
     --border-soft:#573b00; --border-faint:#1c1402; --input-bg:#080500; --input-focus:#1c1402;
     --btn-bg:#2b1f05; --btn-text:#ffedd5; --header-grad:linear-gradient(to bottom,#2b1f05 0%,#1c1402 100%);
     --title-grad:linear-gradient(to bottom,#422d00,#261a00); --nav-bg:#080500; --strip-bg:#080500;
-    --mark-bg:#080500; --mark-text:#ffaa00; --hover-border:#ffaa00;
+    --mark-bg:#ffaa00; --mark-text:#0d0900; --title-text:#ffaa00; --hover-border:#ffaa00;
   }
   /* CATPPUCCIN — bg #1e1e2e, panel #24273a, primary #c6a0f6, secondary #8bd5ca, text #cad3f5 */
   :root[data-theme="catppuccin"]{
@@ -658,7 +658,7 @@
     --border-soft:#494d64; --border-faint:#2a2d3d; --input-bg:#181825; --input-focus:#2a2d3d;
     --btn-bg:#363a4f; --btn-text:#cad3f5; --header-grad:linear-gradient(to bottom,#363a4f 0%,#2a2d3d 100%);
     --title-grad:linear-gradient(to bottom,#3b2d54,#252438); --nav-bg:#181825; --strip-bg:#181825;
-    --mark-bg:#181825; --mark-text:#c6a0f6; --hover-border:#c6a0f6;
+    --mark-bg:#c6a0f6; --mark-text:#1e1e2e; --title-text:#c6a0f6; --hover-border:#c6a0f6;
   }
   /* CERULEAN — bg #050b14, panel #0d1522, primary #00a4e4, secondary #38bdf8, text #e0f2fe */
   :root[data-theme="cerulean"]{
@@ -670,7 +670,7 @@
     --border-soft:#19354f; --border-faint:#0e1a2b; --input-bg:#03070d; --input-focus:#0e1a2b;
     --btn-bg:#16283d; --btn-text:#e0f2fe; --header-grad:linear-gradient(to bottom,#16283d 0%,#0e1a2b 100%);
     --title-grad:linear-gradient(to bottom,#023859,#0d1d30); --nav-bg:#03070d; --strip-bg:#03070d;
-    --mark-bg:#03070d; --mark-text:#00a4e4; --hover-border:#00a4e4;
+    --mark-bg:#00a4e4; --mark-text:#050b14; --title-text:#00a4e4; --hover-border:#00a4e4;
   }
   /* SYNTHWAVE — bg #120524, panel #1a0933, primary #ff007f, secondary #00f3ff, text #fde8ff */
   :root[data-theme="synthwave"]{
@@ -682,7 +682,7 @@
     --border-soft:#5c1875; --border-faint:#1c0838; --input-bg:#090214; --input-focus:#1c0838;
     --btn-bg:#2d0e52; --btn-text:#fde8ff; --header-grad:linear-gradient(to bottom,#2d0e52 0%,#1c0838 100%);
     --title-grad:linear-gradient(to bottom,#590a44,#29083b); --nav-bg:#090214; --strip-bg:#090214;
-    --mark-bg:#090214; --mark-text:#ff007f; --hover-border:#ff007f;
+    --mark-bg:#ff007f; --mark-text:#120524; --title-text:#ff007f; --hover-border:#ff007f;
   }
   /* DRACULA — bg #0f0e17, panel #181524, primary #ff5555, secondary #bd93f9, text #f8f8f2 */
   :root[data-theme="dracula"]{
@@ -694,7 +694,7 @@
     --border-soft:#4a1525; --border-faint:#191226; --input-bg:#08070d; --input-focus:#191226;
     --btn-bg:#2b1f3d; --btn-text:#f8f8f2; --header-grad:linear-gradient(to bottom,#2b1f3d 0%,#191226 100%);
     --title-grad:linear-gradient(to bottom,#541221,#260d1b); --nav-bg:#08070d; --strip-bg:#08070d;
-    --mark-bg:#08070d; --mark-text:#ff5555; --hover-border:#ff5555;
+    --mark-bg:#ff5555; --mark-text:#0f0e17; --title-text:#ff5555; --hover-border:#ff5555;
   }
   /* NORD — bg #1e222a, panel #242933, primary #88c0d0, secondary #8fbcbb, text #e5e9f0 */
   :root[data-theme="nord"]{
@@ -706,7 +706,7 @@
     --border-soft:#4c566a; --border-faint:#2e3440; --input-bg:#191c24; --input-focus:#2e3440;
     --btn-bg:#3b4252; --btn-text:#e5e9f0; --header-grad:linear-gradient(to bottom,#3b4252 0%,#2e3440 100%);
     --title-grad:linear-gradient(to bottom,#434c5e,#2e3440); --nav-bg:#191c24; --strip-bg:#191c24;
-    --mark-bg:#191c24; --mark-text:#88c0d0; --hover-border:#88c0d0;
+    --mark-bg:#88c0d0; --mark-text:#1e222a; --title-text:#88c0d0; --hover-border:#88c0d0;
   }
   /* CYBERPUNK — bg #0c0d04, panel #161708, primary #ffee00, secondary #00ff66, text #fef08a */
   :root[data-theme="cyberpunk"]{
@@ -718,7 +718,7 @@
     --border-soft:#474a0c; --border-faint:#191a05; --input-bg:#060701; --input-focus:#191a05;
     --btn-bg:#2d2e0b; --btn-text:#fef08a; --header-grad:linear-gradient(to bottom,#2d2e0b 0%,#191a05 100%);
     --title-grad:linear-gradient(to bottom,#4a4d04,#212304); --nav-bg:#060701; --strip-bg:#060701;
-    --mark-bg:#060701; --mark-text:#ffee00; --hover-border:#ffee00;
+    --mark-bg:#ffee00; --mark-text:#0c0d04; --title-text:#ffee00; --hover-border:#ffee00;
   }
   /* TOKYO NIGHT — bg #1a1b26, panel #202330, primary #7dcfff, secondary #f7768e, text #c0caf5 */
   :root[data-theme="tokyonight"]{
@@ -730,7 +730,7 @@
     --border-soft:#3b4261; --border-faint:#212433; --input-bg:#13141f; --input-focus:#212433;
     --btn-bg:#30344a; --btn-text:#c0caf5; --header-grad:linear-gradient(to bottom,#30344a 0%,#212433 100%);
     --title-grad:linear-gradient(to bottom,#413566,#242238); --nav-bg:#13141f; --strip-bg:#13141f;
-    --mark-bg:#13141f; --mark-text:#7dcfff; --hover-border:#7dcfff;
+    --mark-bg:#7dcfff; --mark-text:#1a1b26; --title-text:#7dcfff; --hover-border:#7dcfff;
   }
   /* SOLARIZED — bg #001e26, panel #002b36, primary #2aa198, secondary #b58900, text #839496, bright text #fdf6e3 */
   :root[data-theme="solarized"]{
@@ -742,7 +742,7 @@
     --border-soft:#073642; --border-faint:#00212b; --input-bg:#00141a; --input-focus:#00212b;
     --btn-bg:#073642; --btn-text:#fdf6e3; --header-grad:linear-gradient(to bottom,#073642 0%,#00212b 100%);
     --title-grad:linear-gradient(to bottom,#0f4f5c,#022b34); --nav-bg:#00141a; --strip-bg:#00141a;
-    --mark-bg:#00141a; --mark-text:#fdf6e3; --hover-border:#2aa198;
+    --mark-bg:#fdf6e3; --mark-text:#001e26; --title-text:#fdf6e3; --hover-border:#2aa198;
   }
   /* VOID SIGNAL — bg #07070C, surface #11121A, accent #7C5CFF, text #E8E8F0 */
   :root[data-theme="void-signal"]{
@@ -754,7 +754,7 @@
     --border-soft:#2E2F4A; --border-faint:#11121A; --input-bg:#07070C; --input-focus:#11121A;
     --btn-bg:#11121A; --btn-text:#E8E8F0; --header-grad:linear-gradient(to bottom,#7C5CFF 0%,#11121A 45%,#07070C 100%);
     --title-grad:linear-gradient(to bottom,#7C5CFF,#11121A); --nav-bg:#000000; --strip-bg:#000000;
-    --mark-bg:#07070C; --mark-text:#B3A1FF; --hover-border:#7C5CFF;
+    --mark-bg:#B3A1FF; --mark-text:#07070C; --title-text:#B3A1FF; --hover-border:#7C5CFF;
   }
   /* PLASMA FIELD — bg #0C0608, surface #170D12, accent #FF3D6E, text #F3E9EC */
   :root[data-theme="plasma-field"]{
@@ -766,7 +766,7 @@
     --border-soft:#4A2436; --border-faint:#170D12; --input-bg:#0C0608; --input-focus:#170D12;
     --btn-bg:#170D12; --btn-text:#F3E9EC; --header-grad:linear-gradient(to bottom,#FF3D6E 0%,#170D12 45%,#0C0608 100%);
     --title-grad:linear-gradient(to bottom,#FF3D6E,#170D12); --nav-bg:#000000; --strip-bg:#000000;
-    --mark-bg:#0C0608; --mark-text:#FF8FAB; --hover-border:#FF3D6E;
+    --mark-bg:#FF8FAB; --mark-text:#0C0608; --title-text:#FF8FAB; --hover-border:#FF3D6E;
   }
   /* CATHODE GREEN — bg #040D0A, surface #0C1712, accent #29E08F, text #E6F5EE */
   :root[data-theme="cathode-green"]{
@@ -778,7 +778,7 @@
     --border-soft:#24483A; --border-faint:#0C1712; --input-bg:#040D0A; --input-focus:#0C1712;
     --btn-bg:#0C1712; --btn-text:#E6F5EE; --header-grad:linear-gradient(to bottom,#29E08F 0%,#0C1712 45%,#040D0A 100%);
     --title-grad:linear-gradient(to bottom,#29E08F,#0C1712); --nav-bg:#000000; --strip-bg:#000000;
-    --mark-bg:#040D0A; --mark-text:#6FF2B0; --hover-border:#29E08F;
+    --mark-bg:#6FF2B0; --mark-text:#040D0A; --title-text:#6FF2B0; --hover-border:#29E08F;
   }
   /* DEEP CURRENT — bg #05101A, surface #0C1D2B, accent #31A6FF, text #E6F0F7 */
   :root[data-theme="deep-current"]{
@@ -790,7 +790,7 @@
     --border-soft:#24465E; --border-faint:#0C1D2B; --input-bg:#05101A; --input-focus:#0C1D2B;
     --btn-bg:#0C1D2B; --btn-text:#E6F0F7; --header-grad:linear-gradient(to bottom,#31A6FF 0%,#0C1D2B 45%,#05101A 100%);
     --title-grad:linear-gradient(to bottom,#31A6FF,#0C1D2B); --nav-bg:#000000; --strip-bg:#000000;
-    --mark-bg:#05101A; --mark-text:#7CC6FF; --hover-border:#31A6FF;
+    --mark-bg:#7CC6FF; --mark-text:#05101A; --title-text:#7CC6FF; --hover-border:#31A6FF;
   }
   /* CTP CONVERGENCE — bg #1A344B, panels #243B51 / #142639, text #EAF2F8, headings #BFDDE9, links #BFDDE9, hover #FFFFFF, accent #729BB3 */
   :root[data-theme="convergence"]{
@@ -802,7 +802,7 @@
     --border-soft:#3D617B; --border-faint:#1A344B; --input-bg:#142639; --input-focus:#1A344B;
     --btn-bg:#243B51; --btn-text:#EAF2F8; --header-grad:linear-gradient(to bottom,#729BB3 0%,#243B51 45%,#142639 100%);
     --title-grad:linear-gradient(to bottom,#243B51,#1A344B); --nav-bg:#0E1B2B; --strip-bg:#0E1B2B;
-    --mark-bg:#142639; --mark-text:#BFDDE9; --hover-border:#BFDDE9;
+    --mark-bg:#BFDDE9; --mark-text:#1A344B; --title-text:#BFDDE9; --hover-border:#BFDDE9;
   }
   /* CTP CONVERGENCE LIGHT — bg #BFDDE9, panels white, primary #142639 with #294962 accents, text #0E1B2B */
   :root[data-theme="convergence-light"]{
@@ -814,7 +814,7 @@
     --border-soft:#729BB3; --border-faint:#A9CEDE; --input-bg:#ffffff; --input-focus:#BFDDE9;
     --btn-bg:#A9CEDE; --btn-text:#0E1B2B; --header-grad:linear-gradient(to bottom,#3D617B 0%,#142639 45%,#0E1B2B 100%);
     --title-grad:linear-gradient(to bottom,#3D617B,#142639); --nav-bg:#0E1B2B; --strip-bg:#0E1B2B;
-    --mark-bg:#ffffff; --mark-text:#142639; --hover-border:#294962;
+    --mark-bg:#142639; --mark-text:#BFDDE9; --title-text:#142639; --hover-border:#294962;
   }
   /* CTP CONVERGENCE MEDIUM — bg #729BB3, panels #A9CEDE, primary #142639, text #0E1B2B */
   :root[data-theme="convergence-medium"]{
@@ -826,7 +826,7 @@
     --border-soft:#4B6F87; --border-faint:#729BB3; --input-bg:#BFDDE9; --input-focus:#ffffff;
     --btn-bg:#BFDDE9; --btn-text:#0E1B2B; --header-grad:linear-gradient(to bottom,#3D617B 0%,#142639 45%,#0E1B2B 100%);
     --title-grad:linear-gradient(to bottom,#142639,#0E1B2B); --nav-bg:#0E1B2B; --strip-bg:#0E1B2B;
-    --mark-bg:#1A344B; --mark-text:#BFDDE9; --hover-border:#294962;
+    --mark-bg:#0E1B2B; --mark-text:#729BB3; --title-text:#BFDDE9; --hover-border:#294962;
   }
   /* CTP CONVERGENCE MEDIUM DARK — bg #0E1B2B, panels #1A344B, primary #729BB3, text #EAF2F8 */
   :root[data-theme="convergence-medium-dark"]{
@@ -838,7 +838,7 @@
     --border-soft:#3D617B; --border-faint:#0E1B2B; --input-bg:#09121F; --input-focus:#0E1B2B;
     --btn-bg:#1A344B; --btn-text:#EAF2F8; --header-grad:linear-gradient(to bottom,#729BB3 0%,#1A344B 45%,#09121F 100%);
     --title-grad:linear-gradient(to bottom,#1A344B,#0E1B2B); --nav-bg:#050A14; --strip-bg:#050A14;
-    --mark-bg:#09121F; --mark-text:#BFDDE9; --hover-border:#729BB3;
+    --mark-bg:#BFDDE9; --mark-text:#0E1B2B; --title-text:#BFDDE9; --hover-border:#729BB3;
   }
   /* CTP CONVERGENCE DARK — bg #02050B, panels #0E1B2B, primary #729BB3, text #EAF2F8 */
   :root[data-theme="convergence-dark"]{
@@ -850,7 +850,7 @@
     --border-soft:#243B51; --border-faint:#1A344B; --input-bg:#02050B; --input-focus:#0E1B2B;
     --btn-bg:#1A344B; --btn-text:#EAF2F8; --header-grad:linear-gradient(to bottom,#729BB3 0%,#1A344B 45%,#02050B 100%);
     --title-grad:linear-gradient(to bottom,#1A344B,#0E1B2B); --nav-bg:#020205; --strip-bg:#020205;
-    --mark-bg:#02050B; --mark-text:#BFDDE9; --hover-border:#729BB3;
+    --mark-bg:#BFDDE9; --mark-text:#02050B; --title-text:#BFDDE9; --hover-border:#729BB3;
   }
   /* CORPORATE — light theme: bg #f8fafc, panel #ffffff, primary #2563eb, secondary #0284c7, text #1e293b */
   :root[data-theme="corporate"]{
@@ -862,7 +862,7 @@
     --border-soft:#94a3b8; --border-faint:#cbd5e1; --input-bg:#ffffff; --input-focus:#f1f5f9;
     --btn-bg:#f1f5f9; --btn-text:#1e293b; --header-grad:linear-gradient(to bottom,#1e40af 0%,#1e3a8a 100%);
     --title-grad:linear-gradient(to bottom,#1e3a8a,#2563eb); --nav-bg:#1e3a8a; --strip-bg:#1e3a8a;
-    --mark-bg:#ffffff; --mark-text:#1e3a8a; --hover-border:#2563eb;
+    --mark-bg:#1e3a8a; --mark-text:#f8fafc; --title-text:#1e3a8a; --hover-border:#2563eb;
   }
 /* ---------- CTP L-Files themes (Magazine only) ---------- */
 /* CTP L-Files News Dark — black background, white text, white borders. */
@@ -875,7 +875,7 @@
     --border-soft:#FFFFFF; --border-faint:#666666; --input-bg:#000000; --input-focus:#222222;
     --btn-bg:#FFFFFF; --btn-text:#000000; --header-grad:linear-gradient(to bottom,#333333 0%,#111111 45%,#000000 100%);
     --title-grad:linear-gradient(to bottom,#222222,#000000); --nav-bg:#000000; --strip-bg:#000000;
-    --mark-bg:#000000; --mark-text:#FFFFFF; --hover-border:#FFFFFF;
+    --mark-bg:#FFFFFF; --mark-text:#000000; --title-text:#FFFFFF; --hover-border:#FFFFFF;
   }
 /* CTP L-Files News Light — black-and-white newspaper: white backgrounds, softer white panels, black borders. */
 [data-theme="l-files-white"]{
@@ -887,7 +887,7 @@
     --border-soft:#000000; --border-faint:#CCCCCC; --input-bg:#FFFFFF; --input-focus:#F0F0F0;
     --btn-bg:#000000; --btn-text:#FFFFFF; --header-grad:linear-gradient(to bottom,#FFFFFF 0%,#F0F0F0 45%,#E8E8E8 100%);
     --title-grad:linear-gradient(to bottom,#F0F0F0,#E8E8E8); --nav-bg:#000000; --strip-bg:#000000;
-    --mark-bg:#000000; --mark-text:#FFFFFF; --hover-border:#000000;
+    --mark-bg:#000000; --mark-text:#FFFFFF; --title-text:#FFFFFF; --hover-border:#000000;
   }
   [data-theme="l-files-white"] .block-title{color:#000000; text-shadow:none}
   [data-theme="l-files-white"] .site-head h1{color:#000000; text-shadow:none}
@@ -907,7 +907,7 @@
     --border-soft:#69A0C1; --border-faint:#C9D6E2; --input-bg:#FFFFFF; --input-focus:#F0F0F0;
     --btn-bg:#E9E6DE; --btn-text:#000010; --header-grad:linear-gradient(to bottom,#289EDB 0%,#2393D5 45%,#102030 100%);
     --title-grad:linear-gradient(to bottom,#2393D5,#102030); --nav-bg:#000010; --strip-bg:#000010;
-    --mark-bg:#000010; --mark-text:#FFFFFF; --hover-border:#2393D5;
+    --mark-bg:#102030; --mark-text:#F0F0F0; --title-text:#FFFFFF; --hover-border:#2393D5;
   }
 /* CTP L-Files Medium — between light and dark. Masthead name/tag overridden
    (as in ctp-phase-i / club-ctp): --heading is dark for the light strips, so
@@ -921,7 +921,7 @@
     --border-soft:#5A7A94; --border-faint:#8FB4CC; --input-bg:#EAF2F8; --input-focus:#FFFFFF;
     --btn-bg:#203040; --btn-text:#F0F0F0; --header-grad:linear-gradient(to bottom,#2393D5 0%,#102030 45%,#000010 100%);
     --title-grad:linear-gradient(to bottom,#102030,#000010); --nav-bg:#000010; --strip-bg:#000010;
-    --mark-bg:#000010; --mark-text:#E9E6DE; --hover-border:#2393D5;
+    --mark-bg:#000010; --mark-text:#A8C4D8; --title-text:#E9E6DE; --hover-border:#2393D5;
   }
   [data-theme="l-files-ctp-medium"] .masthead .wordmark .name{color:#F0F0F0}
   [data-theme="l-files-ctp-medium"] .masthead .wordmark .tag{color:#69A0C1}
@@ -935,7 +935,7 @@
     --border-soft:#3A5A74; --border-faint:#203040; --input-bg:#000010; --input-focus:#102030;
     --btn-bg:#102030; --btn-text:#F0F0F0; --header-grad:linear-gradient(to bottom,#2393D5 0%,#102030 45%,#000010 100%);
     --title-grad:linear-gradient(to bottom,#102030,#000010); --nav-bg:#000010; --strip-bg:#000010;
-    --mark-bg:#000010; --mark-text:#69A0C1; --hover-border:#289EDB;
+    --mark-bg:#69A0C1; --mark-text:#102030; --title-text:#69A0C1; --hover-border:#289EDB;
   }
 /* CTP L-Files Dark — the deep navy-black end. */
 [data-theme="l-files-ctp-dark"]{
@@ -947,7 +947,7 @@
     --border-soft:#2A4A64; --border-faint:#102030; --input-bg:#000010; --input-focus:#102030;
     --btn-bg:#102030; --btn-text:#FFFFFF; --header-grad:linear-gradient(to bottom,#2393D5 0%,#102030 45%,#000010 100%);
     --title-grad:linear-gradient(to bottom,#102030,#000010); --nav-bg:#000000; --strip-bg:#000000;
-    --mark-bg:#000010; --mark-text:#F0F0F0; --hover-border:#289EDB;
+    --mark-bg:#F0F0F0; --mark-text:#000010; --title-text:#F0F0F0; --hover-border:#289EDB;
   }
   *{box-sizing:border-box}
 
@@ -985,7 +985,7 @@
       }
       .site-head h1{
         font-family:"Orbitron",sans-serif; font-size:30px; line-height:1.05; margin:0;
-        color:var(--mark-text); letter-spacing:.05em; text-transform:uppercase;
+        color:var(--title-text); letter-spacing:.05em; text-transform:uppercase;
         text-shadow:0 1px 3px rgba(0,0,0,.55);
       }
       .site-head .tagline{margin:3px 0 0; color:#ffffff; opacity:.92; font-size:12.5px; text-shadow:0 1px 2px rgba(0,0,0,.5)}
