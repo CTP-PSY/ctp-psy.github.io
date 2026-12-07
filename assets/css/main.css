@@ -1,4 +1,4 @@
-/* CTP-PSY — the CTP Music Portal stylesheet, adapted for the psytrance portal (57 themes).
+/* CTP-PSY — the CTP Music Portal stylesheet, adapted for the psytrance portal (59 themes).
    ONE change: .site-head h1 color #ffffff -> var(--mark-text)
    (masthead sync: the CTP box letters and the title must be the
    same colour in every theme). No url() references exist in this
@@ -451,6 +451,23 @@
   }
   /* CTPETEAMS: module title headers take the triangle blue, on a dark strip so they read. */
 :root[data-theme="ctpeteams"] .block-title{color:#5ED0F0}
+  /* CTPETEAMS II — Midnight black, blue primary (#5ED0F0) with orange accent (#F0A75E), blue lines. Alternate CTPETEAMS variant. */
+:root[data-theme="ctpeteams-ii"]{
+    color-scheme:dark;
+    --navy:#B8B8B8; --navy-dark:#E0E0E0; --blue:#B8B8B8; --blue-mid:#C8C8C8;
+    --blue-pale:#1A1A1A; --blue-wash:#000000; --blue-soft:#222222;
+    --page:#000000; --text:#E8E8E8; --text-2:#E8E8E8; --text-3:#D8D8D8; --muted:#A8A8A8; --line:#5ED0F0;
+    --outer:#000000; --surface:#111111; --heading:#F0A75E; --link:#F0A75E; --link-hover:#FFFFFF;
+    --border-soft:#333333; --border-faint:#111111; --input-bg:#000000; --input-focus:#111111;
+    --btn-bg:#111111; --btn-text:#E8E8E8;
+    --header-grad:#000000;
+    --title-grad:linear-gradient(to bottom,#222222,#000000);
+    --nav-bg:#000000; --strip-bg:#000000;
+    --mark-bg:#5ED0F0; --mark-text:#000000; --title-text:#5ED0F0; --hover-border:#5ED0F0;
+    --degree-1:#4ADE80; --degree-1-bg:#1b3a17; --degree-1-text:#8fd08a; --degree-2:#F5B544; --degree-2-bg:#3a2605; --degree-2-text:#f0a75e; --degree-3:#C084FC; --degree-3-bg:#2c1840; --degree-3-text:#c9a3e8;
+  }
+  /* CTPETEAMS II: module title headers take the triangle blue, on a dark strip so they read. */
+  :root[data-theme="ctpeteams-ii"] .block-title{color:#5ED0F0}
   /* CTPENN — Midnight black-and-white, title and mark letters in the lighter orange (#F0A75E). Default template for CTPENN. */
 :root[data-theme="ctpenn"]{
     color-scheme:dark;
@@ -465,6 +482,23 @@
   }
   /* CTPENN: module title headers take the lighter orange, on a dark strip so they read. */
 :root[data-theme="ctpenn"] .block-title{color:#F0A75E}
+  /* CTPENN II — Midnight black, orange primary (#F0A75E) with blue accent (#5ED0F0), blue lines. Alternate CTPENN variant. */
+:root[data-theme="ctpenn-ii"]{
+    color-scheme:dark;
+    --navy:#B8B8B8; --navy-dark:#E0E0E0; --blue:#B8B8B8; --blue-mid:#C8C8C8;
+    --blue-pale:#1A1A1A; --blue-wash:#000000; --blue-soft:#222222;
+    --page:#000000; --text:#E8E8E8; --text-2:#E8E8E8; --text-3:#D8D8D8; --muted:#A8A8A8; --line:#5ED0F0;
+    --outer:#000000; --surface:#111111; --heading:#5ED0F0; --link:#5ED0F0; --link-hover:#FFFFFF;
+    --border-soft:#333333; --border-faint:#111111; --input-bg:#000000; --input-focus:#111111;
+    --btn-bg:#111111; --btn-text:#E8E8E8;
+    --header-grad:#000000;
+    --title-grad:linear-gradient(to bottom,#222222,#000000);
+    --nav-bg:#000000; --strip-bg:#000000;
+    --mark-bg:#F0A75E; --mark-text:#000000; --title-text:#F0A75E; --hover-border:#5ED0F0;
+    --degree-1:#4ADE80; --degree-1-bg:#1b3a17; --degree-1-text:#8fd08a; --degree-2:#F5B544; --degree-2-bg:#3a2605; --degree-2-text:#f0a75e; --degree-3:#C084FC; --degree-3-bg:#2c1840; --degree-3-text:#c9a3e8;
+  }
+  /* CTPENN II: module title headers take the lighter orange, on a dark strip so they read. */
+  :root[data-theme="ctpenn-ii"] .block-title{color:#F0A75E}
   /* CTP TECKNOTRONIC PSY — black and dark gray, cyan highlights */
   :root[data-theme="tecknotronic-psy"]{
     color-scheme:dark;
