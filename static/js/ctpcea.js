@@ -30,15 +30,28 @@
     queued = randomNext();
     loadCtpcea(slides[queued]);
   }
+  /* Show a slide only after its image has loaded, so a slow connection
+     never shows the black strip mid-rotation. A 4s cap keeps a dead image
+     from freezing the rotator; the previous slide stays visible meanwhile. */
+  function showWhenReady(next, prev){
+    var img = next.querySelector('img');
+    var done = false;
+    function activate(){
+      if(done) return; done = true;
+      if(prev && prev !== next) prev.classList.remove('is-active');
+      next.classList.add('is-active');
+    }
+    if(!img || (img.complete && img.naturalWidth > 0)){ activate(); return; }
+    img.addEventListener('load', activate, { once: true });
+    img.addEventListener('error', activate, { once: true });
+    setTimeout(activate, 4000);
+  }
   function show(n){
     var prev = slides[idx];
     idx = (n + slides.length) % slides.length;
     var next = slides[idx];
     loadCtpcea(next);
-    if(prev !== next){
-      prev.classList.remove('is-active');
-      next.classList.add('is-active');
-    }
+    if(prev !== next){ showWhenReady(next, prev); }
   }
   function randomNext(){
     var pool = [];
@@ -66,7 +79,7 @@
   }
   /* Random start on every visit (never the same strip twice in a row). */
   loadCtpcea(slides[idx]);
-  slides.forEach(function(s,i){ s.classList.toggle('is-active', i===idx); });
+  showWhenReady(slides[idx], slides[0]);
   if(isOff()){ applyOff(true); } else { start(); }
   if(toggle){
     toggle.addEventListener('click', function(){

@@ -12,13 +12,13 @@
                 </div>
                 <button type="button" class="mp-nav" id="mpNext" aria-label="Next station">&#8250;</button>
               </div>
-              <iframe id="lautWidget" class="mp-widget" title="CTP Music — laut.fm player" allow="autoplay"></iframe>
+              <iframe id="lautWidget" class="mp-widget" title="CTP Music — laut.fm player" allow="autoplay" loading="lazy"></iframe>
               <div class="mp-fallback" id="mpFallback" hidden>
                 <div class="mp-fallback-name" id="mpFallbackName">Abstrait</div>
                 <div class="mp-fallback-text">Player unreachable — listen on laut.fm</div>
                 <a id="mpFallbackLink" href="https://laut.fm/abstrait" target="_blank" rel="noopener">Listen on laut.fm</a>
               </div>
-              <div class="mp-status" id="mpStatus">Stream loaded — press play</div>
+              <div class="mp-status" id="mpStatus">Player loads as you scroll to it</div>
               <div class="mp-source"><a id="mpSourceLink" href="https://laut.fm/psytrancelicious" target="_blank" rel="noopener">stream.laut.fm/psytrancelicious</a></div>
               <p class="mp-note">Player is <a href="https://laut.fm/" target="_blank" rel="noopener">laut.fm</a>'s own — the stream plays inside their widget, not ours.</p>
               <div class="cdom-head">C-DOMAIN FREQUENCIES</div>
@@ -47,8 +47,8 @@
             <div class="art-viewport">
             <figure class="art-slide is-active">
               <picture>
-                <source media="(max-width: 800px)" srcset="/assets/ce-entities/ce-01-400.jpg" />
-                <img src="/assets/ce-entities/ce-01.jpg" alt="CE Entity 1, faceted blue chrome bust, three-quarter view" width="512" height="768" />
+                <source media="(max-width: 800px)" data-srcset="/assets/ce-entities/ce-01-400.jpg" />
+                <img data-src="/assets/ce-entities/ce-01.jpg" alt="CE Entity 1, faceted blue chrome bust, three-quarter view" width="512" height="768" />
               </picture>
             </figure>
             <figure class="art-slide" aria-hidden="true">
@@ -269,7 +269,7 @@
       </section>
 
           <a class="promo" href="/radio-wall/" aria-label="CTP-PSY banner — go to the Radio Wall">
-            <img src="/assets/banners/ctp-psy-banner.webp" srcset="/assets/banners/ctp-psy-banner-800.webp 800w, /assets/banners/ctp-psy-banner.webp 1920w" sizes="(max-width: 800px) 100vw, 1920px" alt="CTP-PSY — psytrance festival banner artwork" width="1920" height="1080" />
+            <img src="/assets/banners/ctp-psy-banner.webp" srcset="/assets/banners/ctp-psy-banner-800.webp 800w, /assets/banners/ctp-psy-banner.webp 1920w" sizes="(max-width: 800px) 100vw, 1920px" alt="CTP-PSY — psytrance festival banner artwork" width="1920" height="1080" loading="lazy" decoding="async" />
             <span class="promo-txt"><b>The Radio Wall</b><span class="small muted">Ten channels. One click each. →</span></span>
           </a>
 
@@ -277,7 +277,7 @@
           <section class="block" id="support-ctp" aria-label="Support CTP on GoFundMe">
             <div class="block-title">Support CTP — GoFundMe</div>
             <p class="support-subtitle">The CTP crowdsourcing initiative for the startup.</p>
-            <a class="support-logo-link" href="https://gofund.me/4ea0e225c" target="_blank" rel="noopener" aria-label="Support CTP on GoFundMe — CTP Energy logo"><picture><source media="(max-width: 800px)" srcset="/assets/branding/ctp-energy-logo-400.jpg" /><picture><source media="(max-width: 800px)" srcset="/assets/branding/ctp-energy-logo-400.jpg" /><img class="support-logo" src="/assets/branding/ctp-energy-logo.jpg" alt="CTP Energy logo — black disc with C at top, T bottom left, P bottom right, and ENERGY across the middle" width="640" height="640"   /></picture></picture></a>
+            <a class="support-logo-link" href="https://gofund.me/4ea0e225c" target="_blank" rel="noopener" aria-label="Support CTP on GoFundMe — CTP Energy logo"><picture><source media="(max-width: 800px)" srcset="/assets/branding/ctp-energy-logo-400.jpg" /><picture><source media="(max-width: 800px)" srcset="/assets/branding/ctp-energy-logo-400.jpg" /><img class="support-logo" src="/assets/branding/ctp-energy-logo.jpg" alt="CTP Energy logo — black disc with C at top, T bottom left, P bottom right, and ENERGY across the middle" width="640" height="640" loading="lazy" decoding="async"   /></picture></picture></a>
             <div class="block-body support-body">
               <p>Resofactor has built the CTPVerse, the CTP Phase I Archive, CTP-EOS, the CTP Music Portal and this CTP-PSY portal with very little money, funding or resources behind him — carrying the work of Conscious Translational Physics forward largely on his own.</p>
               <p>With patron support and angel investors stepping up now, CTP goes much further: the research, the facility and the craft development laid out on this CTP-PSY portal can move from documentation into build.</p>

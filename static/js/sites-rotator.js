@@ -40,9 +40,25 @@
     stop();
     timer=setInterval(randomNext,5000);
   }
-  document.addEventListener('visibilitychange',function(){ if(document.hidden){ stop(); } else { start(); } });
+  /* Mobile load: this module sits at the bottom of the left column, far
+     below the fold on phones — do not burn data swapping a new site logo
+     every 5s until it nears the viewport, and stop again when scrolled away. */
+  var rotVisible = false;
+  function syncTimer(){
+    if(rotVisible && !document.hidden){ start(); } else { stop(); }
+  }
+  document.addEventListener('visibilitychange',function(){ syncTimer(); });
+  if(window.IntersectionObserver && img){
+    var rObs = new IntersectionObserver(function(entries){
+      rotVisible = !!(entries[0] && entries[0].isIntersecting);
+      syncTimer();
+    }, { rootMargin: '400px' });
+    rObs.observe(img);
+  } else {
+    rotVisible = true;
+  }
   show(0);
   if(mq&&mq.addEventListener){ mq.addEventListener('change',function(){ show(idx); }); }
   else if(mq&&mq.addListener){ mq.addListener(function(){ show(idx); }); }
-  start();
+  syncTimer();
 })();

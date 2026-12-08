@@ -92,13 +92,29 @@
   var reduceMotion=false;
   try{ reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
   function showArt(idx,manual){
+    if(manual) artStarted = true;
     artIdx=(idx+slides.length)%slides.length;
-    loadArt(slides[artIdx]);
-    slides.forEach(function(s,i){
-      var on=i===artIdx;
-      s.classList.toggle('is-active',on);
-      if(on){ s.removeAttribute('aria-hidden'); } else { s.setAttribute('aria-hidden','true'); }
-    });
+    var target = artIdx;
+    loadArt(slides[target]);
+    /* Show the slide only after its image has loaded, so a slow connection
+       never shows the black viewport mid-rotation. A 4s cap keeps a dead
+       image from freezing the viewer; the previous artwork stays visible. */
+    var aImg = slides[target].querySelector('img');
+    var aDone = false;
+    function activateArt(){
+      if(aDone) return; aDone = true;
+      slides.forEach(function(s,i){
+        var on=i===target;
+        s.classList.toggle('is-active',on);
+        if(on){ s.removeAttribute('aria-hidden'); } else { s.setAttribute('aria-hidden','true'); }
+      });
+    }
+    if(!aImg || (aImg.complete && aImg.naturalWidth > 0)){ activateArt(); }
+    else {
+      aImg.addEventListener('load', activateArt, { once: true });
+      aImg.addEventListener('error', activateArt, { once: true });
+      setTimeout(activateArt, 4000);
+    }
     var winStart=artDotWindowStart(artIdx);
     var winEnd=winStart+ART_DOT_WINDOW;
     dots.forEach(function(d,i){
@@ -125,6 +141,21 @@
   viewer.addEventListener('focusin',stop);
   viewer.addEventListener('focusout',start);
   document.addEventListener('visibilitychange',function(){ if(document.hidden){ stop(); } else { start(); } });
-  showArt(Math.floor(Math.random()*slides.length),false);
-  start();
+  /* Mobile load: the viewer sits in the right column, below the fold on
+     phones — do not download artwork or run the 6s rotation until it nears
+     the viewport. Arrows/dots still load a slide immediately on click. */
+  var artStarted = false;
+  function startArtViewer(){
+    if(artStarted) return; artStarted = true;
+    showArt(Math.floor(Math.random()*slides.length),false);
+    start();
+  }
+  if(window.IntersectionObserver){
+    var aObs = new IntersectionObserver(function(entries){
+      if(entries[0] && entries[0].isIntersecting){ aObs.disconnect(); startArtViewer(); }
+    }, { rootMargin: '400px' });
+    aObs.observe(viewer);
+  } else {
+    startArtViewer();
+  }
 })();

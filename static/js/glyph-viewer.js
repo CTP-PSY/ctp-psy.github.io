@@ -121,13 +121,29 @@
   var reduceMotion = false;
   try { reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
   function showGlyph(idx, manual){
+    if(manual) glyphStarted = true;
     glyphIdx = (idx + slides.length) % slides.length;
-    loadGlyph(slides[glyphIdx]);
-    slides.forEach(function(sl, i){
-      var on = i === glyphIdx;
-      sl.classList.toggle('is-active', on);
-      if (on) { sl.removeAttribute('aria-hidden'); } else { sl.setAttribute('aria-hidden', 'true'); }
-    });
+    var target = glyphIdx;
+    loadGlyph(slides[target]);
+    /* Show the slide only after its image has loaded, so a slow connection
+       never shows the black viewport mid-rotation. A 4s cap keeps a dead
+       image from freezing the viewer; the previous glyph stays visible. */
+    var gImg = slides[target].querySelector('img');
+    var gDone = false;
+    function activateGlyph(){
+      if(gDone) return; gDone = true;
+      slides.forEach(function(sl, i){
+        var on = i === target;
+        sl.classList.toggle('is-active', on);
+        if (on) { sl.removeAttribute('aria-hidden'); } else { sl.setAttribute('aria-hidden', 'true'); }
+      });
+    }
+    if(!gImg || (gImg.complete && gImg.naturalWidth > 0)){ activateGlyph(); }
+    else {
+      gImg.addEventListener('load', activateGlyph, { once: true });
+      gImg.addEventListener('error', activateGlyph, { once: true });
+      setTimeout(activateGlyph, 4000);
+    }
     var winStart = glyphDotWindowStart(glyphIdx);
     var winEnd = winStart + GLYPH_DOT_WINDOW;
     dots.forEach(function(d, i){
@@ -150,6 +166,21 @@
   if (prevBtn) prevBtn.addEventListener('click', function(){ showGlyph(glyphIdx - 1, true); });
   if (nextBtn) nextBtn.addEventListener('click', function(){ showGlyph(glyphIdx + 1, true); });
   document.addEventListener('visibilitychange', function(){ if (document.hidden) { stop(); } else { start(); } });
-  showGlyph(Math.floor(Math.random() * slides.length), false);
-  start();
+  /* Mobile load: the viewer sits in the left column, below the fold on
+     phones — do not download a glyph or run the 6s rotation until it nears
+     the viewport. Arrows/dots still load a slide immediately on click. */
+  var glyphStarted = false;
+  function startGlyphViewer(){
+    if(glyphStarted) return; glyphStarted = true;
+    showGlyph(Math.floor(Math.random() * slides.length), false);
+    start();
+  }
+  if(window.IntersectionObserver){
+    var gObs = new IntersectionObserver(function(entries){
+      if(entries[0] && entries[0].isIntersecting){ gObs.disconnect(); startGlyphViewer(); }
+    }, { rootMargin: '400px' });
+    gObs.observe(viewer);
+  } else {
+    startGlyphViewer();
+  }
 })();
