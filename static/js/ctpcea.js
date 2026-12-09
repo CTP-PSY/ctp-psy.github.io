@@ -1,8 +1,9 @@
 /* CTPCEA — CTP Conscious Energy Activator.
    Random 10-second rotator over the 24 eye-slit strips, with "< >" arrows
-   and a four-mode cycle on the existing CTPCEA button (no dropdown, no new
+   and a seven-mode cycle on the existing CTPCEA button (no dropdown, no new
    button): narrow slit (default, unchanged) -> half -> full -> close
-   (tight eyes, right in your face) -> off -> narrow ...
+   (tight eyes) -> closer (tighter eyes) -> Full zoom (just the eyes)
+   -> off -> narrow ...
    The current mode persists in localStorage (ctpcea-size); readers who
    had the old ctpcea-off=1 migrate to off, and readers who had saved
    'dynamic' fall back to narrow (dynamic was removed Dec 8, 2026: the
@@ -14,7 +15,10 @@
    the slit. Close serves a REAL tight-eyes crop of the same source
    (ctpcea-N-close-full.jpg, plus -800 mobile), cropped on that face's
    own eye centre with the eyes at the frame centre in every one, so
-   crossfades don't jump. (The close-half crops stay in the repo,
+   crossfades don't jump. Close-ups come in three levels, all REAL crops
+   of the same source at the same centre: close (D=490), closer
+   (ctpcea-N-close2-full.jpg, D=750), Full zoom (ctpcea-N-close3-full.jpg,
+   D=1100, just the eyes). (The close-half crops stay in the repo,
    unused since dynamic was removed.) */
 (function(){
   var section = document.getElementById('ctpcea');
@@ -26,19 +30,24 @@
   var timer = null;
   var reduceMotion = false;
   try{ reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
-  var STATES = ['narrow', 'half', 'full', 'close', 'off'];
-  var LABELS = { narrow: 'narrow slit', half: 'half size', full: 'full banner', close: 'Full zoom', off: 'off' };
+  var STATES = ['narrow', 'half', 'full', 'close', 'closer', 'fullzoom', 'off'];
+  var LABELS = { narrow: 'narrow slit', half: 'half size', full: 'full banner', close: 'close up', closer: 'closer', fullzoom: 'Full zoom', off: 'off' };
   /* A view is the rendered presentation: the height class and the image
-     suffix. The close mode shows the tight eyes at full height. */
+     suffix. The three close modes show the tight eyes at full height,
+     each closer than the last. */
   var VIEWS = {
     'narrow':     { cls: '',        suffix: '' },
     'half':       { cls: 'is-half', suffix: '-half' },
     'full':       { cls: 'is-full', suffix: '-full' },
-    'close-full': { cls: 'is-full', suffix: '-close-full' }
+    'close-full': { cls: 'is-full', suffix: '-close-full' },
+    'closer':     { cls: 'is-full', suffix: '-close2-full' },
+    'fullzoom':   { cls: 'is-full', suffix: '-close3-full' }
   };
   var mode = 'narrow';
   function currentView(){
     if(mode === 'close') return VIEWS['close-full'];
+    if(mode === 'closer') return VIEWS['closer'];
+    if(mode === 'fullzoom') return VIEWS['fullzoom'];
     if(mode === 'off') return null;
     return VIEWS[mode];
   }
@@ -134,7 +143,7 @@
     try{ isMobile = window.matchMedia('(max-width: 700px)').matches; }catch(e){}
     var base = (isMobile && narrow800) ? narrow800 : narrow;
     var mob = isMobile && !!narrow800;
-    ['-half', '-full', '-close-full'].forEach(function(suffix){
+    ['-half', '-full', '-close-full', '-close2-full', '-close3-full'].forEach(function(suffix){
       var u = urlFor(base, suffix, mob);
       if(u){ var pre = new Image(); pre.src = u; }
     });
