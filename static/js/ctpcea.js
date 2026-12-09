@@ -1,6 +1,21 @@
 /* CTPCEA — CTP Conscious Energy Activator.
-   Random 10-second rotator over the ten eye-slit strips, with "< >" arrows
-   and an on/off toggle persisted in localStorage (default ON). */
+   Random 10-second rotator over the 24 eye-slit strips, with "< >" arrows
+   and a four-mode cycle on the existing CTPCEA button (no dropdown, no new
+   button): narrow slit (default, unchanged) -> half -> full -> close
+   (tight eyes, right in your face) -> off -> narrow ...
+   The current mode persists in localStorage (ctpcea-size); readers who
+   had the old ctpcea-off=1 migrate to off, and readers who had saved
+   'dynamic' fall back to narrow (dynamic was removed Dec 8, 2026: the
+   auto-morph resized the banner on the rotator's tick and pushed the
+   reader's view up and down mid-read).
+   Half and full serve REAL assets cropped from the same OIG source as the
+   slit (ctpcea-N-half.jpg / ctpcea-N-full.jpg, plus -800 mobile), centered
+   on the slit band — switching size reveals real content, never a zoom of
+   the slit. Close serves a REAL tight-eyes crop of the same source
+   (ctpcea-N-close-full.jpg, plus -800 mobile), cropped on that face's
+   own eye centre with the eyes at the frame centre in every one, so
+   crossfades don't jump. (The close-half crops stay in the repo,
+   unused since dynamic was removed.) */
 (function(){
   var section = document.getElementById('ctpcea');
   var toggle = document.getElementById('ctpceaToggle');
@@ -9,88 +24,156 @@
   if(slides.length < 2) return;
   var idx = Math.floor(Math.random() * slides.length);
   var timer = null;
-  var queued = -1; /* next slide, preloaded during the 10s window */
   var reduceMotion = false;
   try{ reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
-  /* Mobile delivery: slides beyond the active one carry no src (data-src
-     only) so the phone downloads just the visible strip. A slide's files
-     are loaded before it is shown; the next slide is preloaded right after
-     each show, so the 10s crossfade never waits on the network. */
-  function loadCtpcea(sl){
-    var img = sl.querySelector('img');
-    if(!img || img.getAttribute('src')) return;
-    var pic = sl.querySelector('picture');
-    if(pic){
-      var srcEl = pic.querySelector('source');
-      if(srcEl && srcEl.dataset.srcset) srcEl.srcset = srcEl.dataset.srcset;
-    }
-    if(img.dataset.src) img.src = img.dataset.src;
+  var STATES = ['narrow', 'half', 'full', 'close', 'off'];
+  var LABELS = { narrow: 'narrow slit', half: 'half size', full: 'full banner', close: 'close up — right in your eyes', off: 'off' };
+  /* A view is the rendered presentation: the height class and the image
+     suffix. The close mode shows the tight eyes at full height. */
+  var VIEWS = {
+    'narrow':     { cls: '',        suffix: '' },
+    'half':       { cls: 'is-half', suffix: '-half' },
+    'full':       { cls: 'is-full', suffix: '-full' },
+    'close-full': { cls: 'is-full', suffix: '-close-full' }
+  };
+  var mode = 'narrow';
+  function currentView(){
+    if(mode === 'close') return VIEWS['close-full'];
+    if(mode === 'off') return null;
+    return VIEWS[mode];
   }
-  function queueNext(){
-    queued = randomNext();
-    loadCtpcea(slides[queued]);
-  }
-  /* Show a slide only after its image has loaded, so a slow connection
-     never shows the black strip mid-rotation. A 4s cap keeps a dead image
-     from freezing the rotator; the previous slide stays visible meanwhile. */
-  function showWhenReady(next, prev){
-    var img = next.querySelector('img');
-    var done = false;
-    function activate(){
-      if(done) return; done = true;
-      if(prev && prev !== next) prev.classList.remove('is-active');
-      next.classList.add('is-active');
-    }
-    if(!img || (img.complete && img.naturalWidth > 0)){ activate(); return; }
-    img.addEventListener('load', activate, { once: true });
-    img.addEventListener('error', activate, { once: true });
-    setTimeout(activate, 4000);
-  }
+  /* Rotation: the incoming slide's view-specific image is swapped in
+     while the slide is still hidden, then we wait for it to decode
+     BEFORE starting the 1.2s crossfade — otherwise the slide fades in
+     black/empty and the image pops in mid-fade (the visible "jump").
+     A short timeout caps the wait so a slow image never stalls rotation.
+     A generation token makes rapid arrow clicks safe: only the latest
+     requested transition applies. */
+  var showToken = 0;
+  var pendingTarget = -1;
   function show(n){
+    var token = ++showToken;
     var prev = slides[idx];
-    idx = (n + slides.length) % slides.length;
-    var next = slides[idx];
-    loadCtpcea(next);
-    if(prev !== next){ showWhenReady(next, prev); }
+    var target = (n + slides.length) % slides.length;
+    var next = slides[target];
+    if(prev === next) return;
+    pendingTarget = target;
+    var view = currentView();
+    if(view) setSlideAssets(next, view);
+    var img = next.querySelector('img');
+    var wait = Promise.resolve();
+    if(img){
+      var decoded = null;
+      try{ decoded = img.decode(); }catch(e){ decoded = null; }
+      var timeout = new Promise(function(res){ setTimeout(res, 1500); });
+      wait = Promise.race([Promise.resolve(decoded).catch(function(){}), timeout]);
+    }
+    wait.then(function(){
+      if(token !== showToken) return; /* superseded by a newer show() */
+      pendingTarget = -1;
+      idx = target;
+      prev.classList.remove('is-active');
+      next.classList.add('is-active');
+      preloadStateAssets(next);
+    });
   }
   function randomNext(){
     var pool = [];
-    for(var i=0;i<slides.length;i++){ if(i!==idx) pool.push(i); }
+    for(var i=0;i<slides.length;i++){ if(i!==idx && i!==pendingTarget) pool.push(i); }
     return pool[Math.floor(Math.random()*pool.length)];
   }
   function stop(){ if(timer){ clearInterval(timer); timer = null; } }
   function start(){
     stop();
-    if(reduceMotion || section.classList.contains('is-off')) return;
-    if(queued < 0) queueNext();
-    timer = setInterval(function(){ show(queued); queueNext(); }, 10000);
+    if(reduceMotion || mode === 'off') return;
+    timer = setInterval(function(){
+      show(randomNext());
+    }, 10000);
   }
-  function isOff(){
-    try{ return localStorage.getItem('ctpcea-off') === '1'; }catch(e){ return false; }
+  function readState(){
+    try{
+      var s = localStorage.getItem('ctpcea-size');
+      if(s && STATES.indexOf(s) !== -1) return s;
+      if(localStorage.getItem('ctpcea-off') === '1') return 'off';
+    }catch(e){}
+    return 'narrow';
   }
-  function applyOff(off){
-    section.classList.toggle('is-off', off);
+  /* Real half/full/close assets, derived from the narrow URL by naming
+     convention. The narrow slit is one band of its OIG source; half/full
+     are wider bands of the SAME source, centered on the slit band; the
+     close-ups are tight eyes crops of the same source. The narrow URL is
+     cached on first use so swapping back never derives from a sized URL. */
+  function urlFor(narrowUrl, suffix, isMobile){
+    if(!narrowUrl || !suffix) return narrowUrl;
+    if(isMobile) return narrowUrl.replace('-800.jpg', suffix + '-800.jpg');
+    return narrowUrl.replace(/\.jpg$/i, suffix + '.jpg');
+  }
+  function setSlideAssets(slide, view){
+    if(!view) return;
+    var img = slide.querySelector('img');
+    if(!img) return;
+    var srcEl = slide.querySelector('source');
+    var narrow = img.getAttribute('data-narrow') || img.getAttribute('src');
+    if(!img.getAttribute('data-narrow')) img.setAttribute('data-narrow', narrow);
+    var narrow800 = srcEl ? (srcEl.getAttribute('data-narrow-800') || srcEl.getAttribute('srcset')) : null;
+    if(srcEl && narrow800 && !srcEl.getAttribute('data-narrow-800')) srcEl.setAttribute('data-narrow-800', narrow800);
+    var newSrc = urlFor(narrow, view.suffix, false);
+    if(newSrc && img.getAttribute('src') !== newSrc) img.setAttribute('src', newSrc);
+    if(srcEl && narrow800){
+      var newSrcset = urlFor(narrow800, view.suffix, true);
+      if(newSrcset && srcEl.getAttribute('srcset') !== newSrcset) srcEl.setAttribute('srcset', newSrcset);
+    }
+  }
+  function preloadStateAssets(slide){
+    var img = slide.querySelector('img');
+    if(!img) return;
+    var srcEl = slide.querySelector('source');
+    var narrow = img.getAttribute('data-narrow') || img.getAttribute('src');
+    var narrow800 = srcEl ? (srcEl.getAttribute('data-narrow-800') || srcEl.getAttribute('srcset')) : null;
+    var isMobile = false;
+    try{ isMobile = window.matchMedia('(max-width: 700px)').matches; }catch(e){}
+    var base = (isMobile && narrow800) ? narrow800 : narrow;
+    var mob = isMobile && !!narrow800;
+    ['-half', '-full', '-close-full'].forEach(function(suffix){
+      var u = urlFor(base, suffix, mob);
+      if(u){ var pre = new Image(); pre.src = u; }
+    });
+  }
+  function applyState(state){
+    mode = state;
+    section.classList.remove('is-half', 'is-full', 'is-off');
+    var view = currentView();
+    if(state === 'off') section.classList.add('is-off');
+    else if(view && view.cls) section.classList.add(view.cls);
+    var off = (state === 'off');
     if(toggle){
       toggle.setAttribute('aria-pressed', off ? 'false' : 'true');
       toggle.classList.toggle('is-off', off);
+      var next = STATES[(STATES.indexOf(state) + 1) % STATES.length];
+      toggle.setAttribute('title', 'CTPCEA banner: ' + LABELS[state] + ' — click for ' + LABELS[next]);
     }
-    try{ localStorage.setItem('ctpcea-off', off ? '1' : '0'); }catch(e){}
+    try{ localStorage.setItem('ctpcea-size', state); }catch(e){}
+    if(view) setSlideAssets(slides[idx], view);
     if(off) stop(); else start();
   }
   /* Random start on every visit (never the same strip twice in a row). */
-  loadCtpcea(slides[idx]);
-  showWhenReady(slides[idx], slides[0]);
-  if(isOff()){ applyOff(true); } else { start(); }
+  slides.forEach(function(s,i){ s.classList.toggle('is-active', i===idx); });
+  applyState(readState());
+  preloadStateAssets(slides[idx]);
   if(toggle){
     toggle.addEventListener('click', function(){
-      applyOff(!section.classList.contains('is-off'));
+      applyState(STATES[(STATES.indexOf(mode) + 1) % STATES.length]);
     });
   }
   var prevBtn = document.getElementById('ctpceaPrev');
   var nextBtn = document.getElementById('ctpceaNext');
-  function manual(n){ show(n); queueNext(); start(); }
-  if(prevBtn){ prevBtn.addEventListener('click', function(){ manual(idx-1); }); }
-  if(nextBtn){ nextBtn.addEventListener('click', function(){ manual(idx+1); }); }
+  function manual(delta){
+    var base = pendingTarget !== -1 ? pendingTarget : idx;
+    show(base + delta);
+    start();
+  }
+  if(prevBtn){ prevBtn.addEventListener('click', function(){ manual(-1); }); }
+  if(nextBtn){ nextBtn.addEventListener('click', function(){ manual(1); }); }
   document.addEventListener('visibilitychange', function(){
     if(document.hidden){ stop(); } else { start(); }
   });

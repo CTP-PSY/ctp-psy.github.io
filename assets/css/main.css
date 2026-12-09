@@ -1436,8 +1436,40 @@
    follows the current site-mode width (Nuke 1180px / Full 100%) and never
    goes edge-to-edge across the browser viewport. The strip images are
    1920x231 (800x96 mobile), so the height follows the width by aspect-ratio. */
-.ctpcea { position: relative; width: 100%; aspect-ratio: 1920 / 231; overflow: hidden; background: #000; }
+.ctpcea { position: relative; width: 100%; aspect-ratio: 1920 / 231; overflow: hidden; background: #000;
+  container-type: inline-size; }
 .ctpcea.is-off { display: none; }
+
+/* Size cycle (CTPCEA button), synced from CTP Magazine Dec 8, 2026:
+   narrow is the default slit above — untouched. Half is 2x the slit
+   height, full is 4x. The strip images cover-crop to fill, so the
+   taller states zoom into the artwork. */
+.ctpcea.is-half { aspect-ratio: 1920 / 462; }
+.ctpcea.is-full { aspect-ratio: 1920 / 924; }
+.ctpcea { transition: aspect-ratio .35s ease; }
+/* Lockup on the half and full states only, lower right (rules synced
+   from CTP Magazine Dec 8, 2026; no brand element on this site yet, so
+   these rules are dormant until one is added). Values identical. */
+.ctpcea-brand { display: none; position: absolute; right: 16px; bottom: 14px; z-index: 4;
+  color: #fff; text-align: left; pointer-events: none;
+  font-size: 30px;
+  font-size: clamp(18.6px, 2.5424cqw, 30px);
+  width: 2.372em; }
+.ctpcea.is-half .ctpcea-brand, .ctpcea.is-full .ctpcea-brand { display: block; }
+.ctpcea.is-full .ctpcea-brand { font-size: 40.5px;
+  font-size: clamp(25.5px, 3.4322cqw, 40.5px); }
+.ctpcea-brand-top { font-family: "Orbitron", sans-serif; font-weight: 900; font-size: 1em;
+  line-height: 1; letter-spacing: 0; color: #fff; text-shadow: 0 1px 5px rgba(0,0,0,.65); }
+.ctpcea-brand-mid { position: relative; margin: 0.185em 0 0.315em; font-size: 1em; }
+.ctpcea-brand-rule { height: 1px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.6);
+  margin-left: 0.056em; margin-right: 0.015em; }
+.ctpcea-brand-tm { position: absolute; right: 0.0562em; bottom: 0.25em; font-family: Arial, sans-serif;
+  font-size: 0.2667em; line-height: 1; letter-spacing: 0; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.65); }
+.ctpcea-brand-bot { font-family: "Orbitron", sans-serif; font-weight: 700; font-size: 0.3667em;
+  line-height: 1; letter-spacing: 0.0448em; margin-left: 0.0967em; color: #fff; text-shadow: 0 1px 5px rgba(0,0,0,.65); }
+@media (max-width: 700px){
+  .ctpcea-brand { right: 10px; bottom: 10px; }
+}
 .ctpcea-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; pointer-events: none; }
 .ctpcea-slide.is-active { opacity: 1; pointer-events: auto; }
 .ctpcea-slide.is-leaving { opacity: 0; }

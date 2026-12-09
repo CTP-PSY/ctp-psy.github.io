@@ -1,27 +1,56 @@
 {{/* CTPCEA — CTP Conscious Energy Activator.
-     A narrow eye-slit strip between the masthead and the top nav, site-wide. Only the cropped
-     eye-slit images are served here — the full source images never go on the site.
+     A narrow eye-slit strip between the masthead and the top nav, site-wide.
+     The slit is one band of its OIG source image; the half and full sizes
+     serve REAL wider bands of the same source (ctpcea-N-half.jpg /
+     ctpcea-N-full.jpg, plus -800 mobile), centered on the slit band, so
+     switching size reveals real content instead of zooming the slit.
+     The close-ups are REAL tight-eyes crops of the same source
+     (ctpcea-N-close-full.jpg / ctpcea-N-close-half.jpg, plus -800 mobile),
+     cropped on that face's own eye centre with the eyes at the frame
+     centre in every one, so crossfades don't jump.
+     The full OIG sources themselves never go on the site.
+     Four modes on the CTPCEA button (synced from CTP Magazine Dec 8, 2026):
+     narrow (default) -> half -> full -> close (tight eyes, right in your
+     face) -> off -> narrow.
      The strip follows the site-mode width: it lives inside .site-shell, so it is
      exactly as wide as the current width mode (Nuke 1180px / Full 100%).
-     Rotator set: 10 strips, the most visually similar tight close-ups from the
-     21-image pool (OIG3 + OIG4, same luminous blue being, same style). The
-     wider-framed OIG2 images, the green android OIG3__1.jpg, the baked-in-text
-     images, and OIG4.0Z4H9C52qrlgMJ54wW (no clearly visible third eye) stay in
-     the pool but are not in the rotator.
+     Rotator set (Dec 6, 2026, revised Dec 8, 2026): 24 strips — the original
+     10-strip set FIRST (strips 1–10), followed by the 16 new OIG images
+     uploaded Dec 6 (strips 11–26), minus slots 20 and 21, removed Dec 8, 2026
+     as duplicates of strips 6 and 7. Strip 12 is the cleaned v2 (baked-in
+     side text edited out).
      Crop band (all strips): just above the nose ridge to over the 3rd eye.
-     Eye line aligned at the same height in every strip (output y=169/231),
-     eyes centered horizontally, so the eyes do not jump on crossfade. */}}
+     Eye line aligned at the same height in every strip (output y=167/231),
+     eyes centered horizontally, so the eyes do not jump on crossfade.
+     Half band: 300px of source centered on the slit band (eyes y=283/462).
+     Full band: 600px of source, max upward shift that fits (eyes y=352/924).
+     The previous 10-strip set is backed up at
+     ~/workspace/ctpcea-backup-ctp-psy-2026-12-08/. */}}
 <section class="ctpcea" id="ctpcea" aria-label="CTP Conscious Energy Activator">
   <div class="ctpcea-slide is-active"><picture><source media="(max-width: 700px)" srcset="{{ "assets/ctpcea/ctpcea-1-800.jpg" | relURL }}"><img src="{{ "assets/ctpcea/ctpcea-1.jpg" | relURL }}" alt="" aria-hidden="true" fetchpriority="high"></picture></div>
-  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" data-srcset="{{ "assets/ctpcea/ctpcea-2-800.jpg" | relURL }}"><img data-src="{{ "assets/ctpcea/ctpcea-2.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
-  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" data-srcset="{{ "assets/ctpcea/ctpcea-3-800.jpg" | relURL }}"><img data-src="{{ "assets/ctpcea/ctpcea-3.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
-  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" data-srcset="{{ "assets/ctpcea/ctpcea-4-800.jpg" | relURL }}"><img data-src="{{ "assets/ctpcea/ctpcea-4.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
-  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" data-srcset="{{ "assets/ctpcea/ctpcea-5-800.jpg" | relURL }}"><img data-src="{{ "assets/ctpcea/ctpcea-5.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
-  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" data-srcset="{{ "assets/ctpcea/ctpcea-6-800.jpg" | relURL }}"><img data-src="{{ "assets/ctpcea/ctpcea-6.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
-  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" data-srcset="{{ "assets/ctpcea/ctpcea-7-800.jpg" | relURL }}"><img data-src="{{ "assets/ctpcea/ctpcea-7.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
-  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" data-srcset="{{ "assets/ctpcea/ctpcea-8-800.jpg" | relURL }}"><img data-src="{{ "assets/ctpcea/ctpcea-8.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
-  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" data-srcset="{{ "assets/ctpcea/ctpcea-9-800.jpg" | relURL }}"><img data-src="{{ "assets/ctpcea/ctpcea-9.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
-  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" data-srcset="{{ "assets/ctpcea/ctpcea-10-800.jpg" | relURL }}"><img data-src="{{ "assets/ctpcea/ctpcea-10.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
+  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="{{ "assets/ctpcea/ctpcea-2-800.jpg" | relURL }}"><img src="{{ "assets/ctpcea/ctpcea-2.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
+  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="{{ "assets/ctpcea/ctpcea-3-800.jpg" | relURL }}"><img src="{{ "assets/ctpcea/ctpcea-3.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
+  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="{{ "assets/ctpcea/ctpcea-4-800.jpg" | relURL }}"><img src="{{ "assets/ctpcea/ctpcea-4.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
+  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="{{ "assets/ctpcea/ctpcea-5-800.jpg" | relURL }}"><img src="{{ "assets/ctpcea/ctpcea-5.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
+  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="{{ "assets/ctpcea/ctpcea-6-800.jpg" | relURL }}"><img src="{{ "assets/ctpcea/ctpcea-6.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
+  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="{{ "assets/ctpcea/ctpcea-7-800.jpg" | relURL }}"><img src="{{ "assets/ctpcea/ctpcea-7.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
+  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="{{ "assets/ctpcea/ctpcea-8-800.jpg" | relURL }}"><img src="{{ "assets/ctpcea/ctpcea-8.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
+  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="{{ "assets/ctpcea/ctpcea-9-800.jpg" | relURL }}"><img src="{{ "assets/ctpcea/ctpcea-9.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
+  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="{{ "assets/ctpcea/ctpcea-10-800.jpg" | relURL }}"><img src="{{ "assets/ctpcea/ctpcea-10.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
+  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="{{ "assets/ctpcea/ctpcea-11-800.jpg" | relURL }}"><img src="{{ "assets/ctpcea/ctpcea-11.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
+  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="{{ "assets/ctpcea/ctpcea-12-800.jpg" | relURL }}"><img src="{{ "assets/ctpcea/ctpcea-12.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
+  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="{{ "assets/ctpcea/ctpcea-13-800.jpg" | relURL }}"><img src="{{ "assets/ctpcea/ctpcea-13.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
+  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="{{ "assets/ctpcea/ctpcea-14-800.jpg" | relURL }}"><img src="{{ "assets/ctpcea/ctpcea-14.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
+  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="{{ "assets/ctpcea/ctpcea-15-800.jpg" | relURL }}"><img src="{{ "assets/ctpcea/ctpcea-15.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
+  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="{{ "assets/ctpcea/ctpcea-16-800.jpg" | relURL }}"><img src="{{ "assets/ctpcea/ctpcea-16.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
+  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="{{ "assets/ctpcea/ctpcea-17-800.jpg" | relURL }}"><img src="{{ "assets/ctpcea/ctpcea-17.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
+  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="{{ "assets/ctpcea/ctpcea-18-800.jpg" | relURL }}"><img src="{{ "assets/ctpcea/ctpcea-18.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
+  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="{{ "assets/ctpcea/ctpcea-19-800.jpg" | relURL }}"><img src="{{ "assets/ctpcea/ctpcea-19.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
+  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="{{ "assets/ctpcea/ctpcea-22-800.jpg" | relURL }}"><img src="{{ "assets/ctpcea/ctpcea-22.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
+  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="{{ "assets/ctpcea/ctpcea-23-800.jpg" | relURL }}"><img src="{{ "assets/ctpcea/ctpcea-23.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
+  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="{{ "assets/ctpcea/ctpcea-24-800.jpg" | relURL }}"><img src="{{ "assets/ctpcea/ctpcea-24.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
+  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="{{ "assets/ctpcea/ctpcea-25-800.jpg" | relURL }}"><img src="{{ "assets/ctpcea/ctpcea-25.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
+  <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="{{ "assets/ctpcea/ctpcea-26-800.jpg" | relURL }}"><img src="{{ "assets/ctpcea/ctpcea-26.jpg" | relURL }}" alt="" aria-hidden="true" loading="lazy"></picture></div>
   <button type="button" class="ctpcea-arrow ctpcea-prev" id="ctpceaPrev" aria-label="Previous">&lt;</button>
   <button type="button" class="ctpcea-arrow ctpcea-next" id="ctpceaNext" aria-label="Next">&gt;</button>
 </section>
