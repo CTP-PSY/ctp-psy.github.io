@@ -27,7 +27,7 @@
   var reduceMotion = false;
   try{ reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
   var STATES = ['narrow', 'half', 'full', 'close', 'off'];
-  var LABELS = { narrow: 'narrow slit', half: 'half size', full: 'full banner', close: 'close up — right in your eyes', off: 'off' };
+  var LABELS = { narrow: 'narrow slit', half: 'half size', full: 'full banner', close: 'Full zoom', off: 'off' };
   /* A view is the rendered presentation: the height class and the image
      suffix. The close mode shows the tight eyes at full height. */
   var VIEWS = {
