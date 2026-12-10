@@ -584,7 +584,80 @@
     --title-grad:linear-gradient(to bottom,#10142e,#0b0f26); --nav-bg:#0b0f26; --strip-bg:#0b0f26;
     --mark-bg:#f0f4ff; --mark-text:#070b1d; --title-text:#f0f4ff; --hover-border:#8a7cff;
   }
-  /* ===== The 4 Frey themes — palette from the Frey Grey Blue swatches: #294155, #6B879B, #243A4C, #8FADC3, #12283B, #9AB9CF, #AECBDC, #4E6875, #3A5364, #20374B ===== */
+    /* ===== The 5 C-domain Singularity themes — palette sampled from the Singularity infographic: deep navy #051626 / #0A1D2C, steel panels #12293D / #1A3141, luminous cyan #3ED2E8, teal #1FA8C4 / #0F6B80, ice-white text. No red hues. ===== */
+  /* C-DOMAIN SINGULARITY — bg #0A1D2C, panels #12293D, primary cyan #3ED2E8, text #E6F5FA */
+  :root[data-theme="cdomain-singularity"]{
+    color-scheme:dark;
+    --navy:#3ED2E8; --navy-dark:#93E4F2; --blue:#3ED2E8; --blue-mid:#1FA8C4;
+    --blue-pale:#14455C; --blue-wash:#0A1D2C; --blue-soft:#0F3A4E;
+    --page:#0A1D2C; --text:#E6F5FA; --text-2:#E6F5FA; --text-3:#FFFFFF; --muted:#9DBFD0; --line:#3ED2E8;
+    --outer:#051626; --surface:#12293D; --heading:#FFFFFF; --link:#3ED2E8; --link-hover:#FFFFFF;
+    --border-soft:#2A5A70; --border-faint:#14455C; --input-bg:#051626; --input-focus:#0F3A4E;
+    --btn-bg:#14455C; --btn-text:#E6F5FA; --header-grad:linear-gradient(to bottom,#1FA8C4 0%,#0F3A4E 45%,#051626 100%);
+    --title-grad:linear-gradient(to bottom,#0F3A4E,#12293D); --nav-bg:#051626; --strip-bg:#051626;
+    --mark-bg:#3ED2E8; --mark-text:#051626; --title-text:#3ED2E8; --hover-border:#3ED2E8;
+  }
+  /* C-DOMAIN SINGULARITY: module title headers take the singularity cyan, on a dark strip so they read. */
+  :root[data-theme="cdomain-singularity"] .block-title{color:#3ED2E8}
+  /* C-DOMAIN SINGULARITY LIGHT — bg #E4F2F7, panels white, primary #0B6E84 with #1FA8C4 accents, text #0A2536 */
+  :root[data-theme="cdomain-singularity-light"]{
+    color-scheme:light;
+    --navy:#0A2536; --navy-dark:#051626; --blue:#0B6E84; --blue-mid:#1FA8C4;
+    --blue-pale:#BFDCE8; --blue-wash:#E4F2F7; --blue-soft:#9DBFD0;
+    --page:#E4F2F7; --text:#0A2536; --text-2:#0A2536; --text-3:#051626; --muted:#0F3A4E; --line:#1FA8C4;
+    --outer:#9DBFD0; --surface:#FFFFFF; --heading:#0A2536; --link:#0B6E84; --link-hover:#051626;
+    --border-soft:#7FA8BC; --border-faint:#BFDCE8; --input-bg:#FFFFFF; --input-focus:#E4F2F7;
+    --btn-bg:#BFDCE8; --btn-text:#0A2536; --header-grad:linear-gradient(to bottom,#0F3A4E 0%,#0A1D2C 45%,#051626 100%);
+    --title-grad:linear-gradient(to bottom,#0F3A4E,#0A1D2C); --nav-bg:#051626; --strip-bg:#051626;
+    --mark-bg:#0A2536; --mark-text:#E4F2F7; --title-text:#E6F5FA; --hover-border:#1FA8C4;
+  }
+  /* C-DOMAIN SINGULARITY LIGHT: module title headers take the deep teal, so they read on white. */
+  :root[data-theme="cdomain-singularity-light"] .block-title{color:#3ED2E8}
+  :root[data-theme="cdomain-singularity-light"] #ctp-music .block-title{color:#3ED2E8}
+  /* C-DOMAIN SINGULARITY MEDIUM — bg #8FB6C6, panels #C7DEE8, primary #0B4A5E, text #0A2536 */
+  :root[data-theme="cdomain-singularity-medium"]{
+    color-scheme:light;
+    --navy:#0B4A5E; --navy-dark:#051626; --blue:#0B4A5E; --blue-mid:#0B6E84;
+    --blue-pale:#A8C9D8; --blue-wash:#BFDCE8; --blue-soft:#8FB6C6;
+    --page:#8FB6C6; --text:#0A2536; --text-2:#0A2536; --text-3:#051626; --muted:#0F3A4E; --line:#0F6B80;
+    --outer:#0B4A5E; --surface:#C7DEE8; --heading:#0A2536; --link:#0B4A5E; --link-hover:#051626;
+    --border-soft:#5E8296; --border-faint:#8FB6C6; --input-bg:#E4F2F7; --input-focus:#FFFFFF;
+    --btn-bg:#E4F2F7; --btn-text:#0A2536; --header-grad:linear-gradient(to bottom,#14455C 0%,#0F3A4E 45%,#0A1D2C 100%);
+    --title-grad:linear-gradient(to bottom,#0F3A4E,#0A1D2C); --nav-bg:#051626; --strip-bg:#051626;
+    --mark-bg:#0B4A5E; --mark-text:#8FB6C6; --title-text:#E6F5FA; --hover-border:#1FA8C4;
+  }
+  /* C-DOMAIN SINGULARITY MEDIUM: module title headers take the deep teal, so they read on the mid panels. */
+  :root[data-theme="cdomain-singularity-medium"] .block-title{color:#3ED2E8}
+  :root[data-theme="cdomain-singularity-medium"] #ctp-music .block-title{color:#3ED2E8}
+  /* C-DOMAIN SINGULARITY MEDIUM DARK — bg #0F3A4E, panels #14455C, primary #3ED2E8, text #D8EEF5 */
+  :root[data-theme="cdomain-singularity-medium-dark"]{
+    color-scheme:dark;
+    --navy:#3ED2E8; --navy-dark:#93E4F2; --blue:#3ED2E8; --blue-mid:#1FA8C4;
+    --blue-pale:#14455C; --blue-wash:#0A1D2C; --blue-soft:#0F3A4E;
+    --page:#0F3A4E; --text:#D8EEF5; --text-2:#D8EEF5; --text-3:#E6F5FA; --muted:#9DBFD0; --line:#3ED2E8;
+    --outer:#051626; --surface:#14455C; --heading:#E6F5FA; --link:#3ED2E8; --link-hover:#FFFFFF;
+    --border-soft:#2A5A70; --border-faint:#0F3A4E; --input-bg:#0A1D2C; --input-focus:#14455C;
+    --btn-bg:#0F3A4E; --btn-text:#D8EEF5; --header-grad:linear-gradient(to bottom,#1FA8C4 0%,#14455C 45%,#051626 100%);
+    --title-grad:linear-gradient(to bottom,#14455C,#0F3A4E); --nav-bg:#051626; --strip-bg:#051626;
+    --mark-bg:#3ED2E8; --mark-text:#0F3A4E; --title-text:#3ED2E8; --hover-border:#3ED2E8;
+  }
+  /* C-DOMAIN SINGULARITY MEDIUM DARK: module title headers take the singularity cyan, on a dark strip so they read. */
+  :root[data-theme="cdomain-singularity-medium-dark"] .block-title{color:#3ED2E8}
+  /* C-DOMAIN SINGULARITY DARK — bg #051626, panels #0A1D2C, primary #3ED2E8, text #FFFFFF */
+  :root[data-theme="cdomain-singularity-dark"]{
+    color-scheme:dark;
+    --navy:#3ED2E8; --navy-dark:#93E4F2; --blue:#3ED2E8; --blue-mid:#1FA8C4;
+    --blue-pale:#0F3A4E; --blue-wash:#051626; --blue-soft:#0A1D2C;
+    --page:#051626; --text:#FFFFFF; --text-2:#FFFFFF; --text-3:#E6F5FA; --muted:#9DBFD0; --line:#3ED2E8;
+    --outer:#000000; --surface:#0A1D2C; --heading:#FFFFFF; --link:#3ED2E8; --link-hover:#FFFFFF;
+    --border-soft:#14455C; --border-faint:#0F3A4E; --input-bg:#051626; --input-focus:#0A1D2C;
+    --btn-bg:#0F3A4E; --btn-text:#FFFFFF; --header-grad:linear-gradient(to bottom,#1FA8C4 0%,#0F3A4E 45%,#051626 100%);
+    --title-grad:linear-gradient(to bottom,#0F3A4E,#051626); --nav-bg:#000000; --strip-bg:#000000;
+    --mark-bg:#3ED2E8; --mark-text:#051626; --title-text:#3ED2E8; --hover-border:#3ED2E8;
+  }
+  /* C-DOMAIN SINGULARITY DARK: module title headers take the singularity cyan, on a dark strip so they read. */
+  :root[data-theme="cdomain-singularity-dark"] .block-title{color:#3ED2E8}
+/* ===== The 4 Frey themes — palette from the Frey Grey Blue swatches: #294155, #6B879B, #243A4C, #8FADC3, #12283B, #9AB9CF, #AECBDC, #4E6875, #3A5364, #20374B ===== */
   /* FREY LIGHT — pale backgrounds #AECBDC / #9AB9CF, panels white, text #12283B / #243A4C, accents #294155 / #3A5364 */
   :root[data-theme="frey-light"]{
     color-scheme:light;
@@ -1436,40 +1509,8 @@
    follows the current site-mode width (Nuke 1180px / Full 100%) and never
    goes edge-to-edge across the browser viewport. The strip images are
    1920x231 (800x96 mobile), so the height follows the width by aspect-ratio. */
-.ctpcea { position: relative; width: 100%; aspect-ratio: 1920 / 231; overflow: hidden; background: #000;
-  container-type: inline-size; }
+.ctpcea { position: relative; width: 100%; aspect-ratio: 1920 / 231; overflow: hidden; background: #000; }
 .ctpcea.is-off { display: none; }
-
-/* Size cycle (CTPCEA button), synced from CTP Magazine Dec 8, 2026:
-   narrow is the default slit above — untouched. Half is 2x the slit
-   height, full is 4x. The strip images cover-crop to fill, so the
-   taller states zoom into the artwork. */
-.ctpcea.is-half { aspect-ratio: 1920 / 462; }
-.ctpcea.is-full { aspect-ratio: 1920 / 924; }
-.ctpcea { transition: aspect-ratio .35s ease; }
-/* Lockup on the half and full states only, lower right (rules synced
-   from CTP Magazine Dec 8, 2026; no brand element on this site yet, so
-   these rules are dormant until one is added). Values identical. */
-.ctpcea-brand { display: none; position: absolute; right: 16px; bottom: 14px; z-index: 4;
-  color: #fff; text-align: left; pointer-events: none;
-  font-size: 30px;
-  font-size: clamp(18.6px, 2.5424cqw, 30px);
-  width: 2.372em; }
-.ctpcea.is-half .ctpcea-brand, .ctpcea.is-full .ctpcea-brand { display: block; }
-.ctpcea.is-full .ctpcea-brand { font-size: 40.5px;
-  font-size: clamp(25.5px, 3.4322cqw, 40.5px); }
-.ctpcea-brand-top { font-family: "Orbitron", sans-serif; font-weight: 900; font-size: 1em;
-  line-height: 1; letter-spacing: 0; color: #fff; text-shadow: 0 1px 5px rgba(0,0,0,.65); }
-.ctpcea-brand-mid { position: relative; margin: 0.185em 0 0.315em; font-size: 1em; }
-.ctpcea-brand-rule { height: 1px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.6);
-  margin-left: 0.056em; margin-right: 0.015em; }
-.ctpcea-brand-tm { position: absolute; right: 0.0562em; bottom: 0.25em; font-family: Arial, sans-serif;
-  font-size: 0.2667em; line-height: 1; letter-spacing: 0; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.65); }
-.ctpcea-brand-bot { font-family: "Orbitron", sans-serif; font-weight: 700; font-size: 0.3667em;
-  line-height: 1; letter-spacing: 0.0448em; margin-left: 0.0967em; color: #fff; text-shadow: 0 1px 5px rgba(0,0,0,.65); }
-@media (max-width: 700px){
-  .ctpcea-brand { right: 10px; bottom: 10px; }
-}
 .ctpcea-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; pointer-events: none; }
 .ctpcea-slide.is-active { opacity: 1; pointer-events: auto; }
 .ctpcea-slide.is-leaving { opacity: 0; }
