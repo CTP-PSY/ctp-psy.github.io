@@ -1,0 +1,16 @@
+{{ define "main" }}
+<div class="layout">
+{{ partial "sidebar-left.html" . }}
+<main class="col col-center">
+  <section class="block" aria-label="{{ .Title }}">
+    <div class="block-title">{{ .Title }}</div>
+    <div class="block-body">
+      <p class="art-note">{{ .Date.Format "January 2, 2006" }} · Community</p>
+      {{ .Content }}
+      <p><a href="/community/">Community</a> · <a href="/">Home</a></p>
+    </div>
+  </section>
+</main>
+{{ partial "sidebar-right.html" . }}
+</div>
+{{ end }}
