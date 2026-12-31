@@ -11,5 +11,6 @@ type: "staff"
 <p><a href="/staff/onyxurel/">Onyxurel</a> watches for leaks: personal details, identity separation, and anything private reaching a public page.</p>
 <p>Private stays private. Anything out of place is flagged before it ships.</p>
 <p><a href="/staff/onyxurel/">Onyxurel</a> reports to <a href="/staff/translator/">Translator</a>. <a href="/staff/translator/">Translator</a> is over all agents at CTP-PSY, and answers to Resofactor.</p>
+<p>At CTP-PSY this lane is psychedelic structures and visual research: psytrance art, portal visuals, and the Radio Wall, read as a gateway to the C-domain in consciousness framing, never substance-use endorsement.</p>
 <p><a href="/staff/">CTP-PSY Staff</a></p>
 <p>Resofactor<br />Founder, CTP-PSY<br /><a href="https://ctp-psy.github.io/">ctp-psy.github.io</a></p>
