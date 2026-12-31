@@ -1533,3 +1533,15 @@
 @media (max-width: 700px){
   .ctpcea-arrow { width: 28px; height: 36px; min-height: 36px; font-size: 16px; }
 }
+
+/* Bandcamp player wrapped in the active site theme: the wrapper takes
+   the theme surface, border and text variables, so it re-skins with
+   every template. The cross-origin iframe colours are matched by
+   static/js/bandcamp-theme.js via Bandcamp bgcol/linkcol parameters. */
+.bc-theme-player{box-sizing:border-box;max-width:100%;margin:0 0 10px;padding:8px;background:var(--surface);border:1px solid var(--border-soft,var(--line));color:var(--text)}
+.bc-theme-player iframe{display:block;box-sizing:border-box;width:100%;max-width:100%;height:120px;border:0;background:var(--surface)}
+.bc-theme-player .bc-theme-note{margin:6px 0 0;font-size:12px;color:var(--muted)}
+@media (max-width:700px){
+  .bc-theme-player{padding:6px}
+  .bc-theme-player iframe{height:120px}
+}
