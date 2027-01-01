@@ -7,6 +7,9 @@ image: /assets/banners/founder-interview-ctp-psy-hero.jpg
 draft: false
 ---
 
+<style>/* CTPVerse protocol: founder interview question headings in Orbitron */
+h2[id]{font-family:"Orbitron",sans-serif;}</style>
+
 ![Candid with Our Founder — an interview with Resofactor, Founder of the CTPVerse](/assets/banners/founder-interview-ctp-psy-hero.jpg)
 
 # Candid with Our Founder
