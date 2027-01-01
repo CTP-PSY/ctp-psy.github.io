@@ -122,9 +122,9 @@
     var img = slide.querySelector('img');
     if(!img) return;
     var srcEl = slide.querySelector('source');
-    var narrow = img.getAttribute('data-narrow') || img.getAttribute('src');
+    var narrow = img.getAttribute('data-narrow') || img.getAttribute('data-src') || img.getAttribute('src');
     if(!img.getAttribute('data-narrow')) img.setAttribute('data-narrow', narrow);
-    var narrow800 = srcEl ? (srcEl.getAttribute('data-narrow-800') || srcEl.getAttribute('srcset')) : null;
+    var narrow800 = srcEl ? (srcEl.getAttribute('data-narrow-800') || srcEl.getAttribute('data-srcset') || srcEl.getAttribute('srcset')) : null;
     if(srcEl && narrow800 && !srcEl.getAttribute('data-narrow-800')) srcEl.setAttribute('data-narrow-800', narrow800);
     var newSrc = urlFor(narrow, view.suffix, false);
     if(newSrc && img.getAttribute('src') !== newSrc) img.setAttribute('src', newSrc);
@@ -134,11 +134,24 @@
     }
   }
   function preloadStateAssets(slide){
+    /* Mobile load: never spend slow data preloading the five size-mode
+       variants. Only on a fast, non-save-data connection, and only when
+       the browser is idle. Mode switches still load on demand. */
+    try{
+      var conn = navigator.connection;
+      if(conn && (conn.saveData || /^(slow-)?[23]g$/.test(conn.effectiveType || ''))) return;
+    }catch(e){}
+    if(window.requestIdleCallback && !preloadStateAssets._idle){
+      preloadStateAssets._idle = true;
+      var self = slide;
+      window.requestIdleCallback(function(){ preloadStateAssets._idle = false; preloadStateAssets(self); }, { timeout: 4000 });
+      return;
+    }
     var img = slide.querySelector('img');
     if(!img) return;
     var srcEl = slide.querySelector('source');
-    var narrow = img.getAttribute('data-narrow') || img.getAttribute('src');
-    var narrow800 = srcEl ? (srcEl.getAttribute('data-narrow-800') || srcEl.getAttribute('srcset')) : null;
+    var narrow = img.getAttribute('data-narrow') || img.getAttribute('data-src') || img.getAttribute('src');
+    var narrow800 = srcEl ? (srcEl.getAttribute('data-narrow-800') || srcEl.getAttribute('data-srcset') || srcEl.getAttribute('srcset')) : null;
     var isMobile = false;
     try{ isMobile = window.matchMedia('(max-width: 700px)').matches; }catch(e){}
     var base = (isMobile && narrow800) ? narrow800 : narrow;
